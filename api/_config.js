@@ -64,6 +64,6 @@ export function updateRuntimeConfig(patch = {}) {
     next[key] = value.trim();
     CONFIG[key] = value.trim();
   }
-  fs.writeFileSync(RUNTIME_PATH, JSON.stringify(next, null, 2));
+  try { fs.writeFileSync(RUNTIME_PATH, JSON.stringify(next, null, 2)); } catch { /* read-only FS on Vercel; in-memory update still applies */ }
   return CONFIG;
 }
