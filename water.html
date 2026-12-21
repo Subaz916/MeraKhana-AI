@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Tracker — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body water-page">
+  <div class="app-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div>
+            <div class="topbar-title">Water Tracker</div>
+            <div class="topbar-sub">Hydration command center</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-primary" id="waterNotifyBtn">Enable reminders</button>
+        </div>
+      </header>
+
+      <main class="page-content" id="water-tracker">
+        <section class="water-hero">
+          <div class="water-hero-copy">
+            <span class="water-hero-kicker">Hydration</span>
+            <h1>Track every glass.</h1>
+            <p>Log water, follow your auto schedule, and get reminders while this site is open.</p>
+          </div>
+          <div class="water-hero-actions">
+            <a class="btn btn-outline btn-sm" href="ai-coach.html">Ask AI Coach</a>
+            <a class="btn btn-outline btn-sm" href="dashboard.html">Back to dashboard</a>
+          </div>
+        </section>
+
+        <section class="water-panel">
+          <div class="water-panel-header">
+            <div>
+              <h2 class="card-title">Today’s hydration</h2>
+              <p class="card-sub">Goal, intake, schedule, and quick add controls.</p>
+            </div>
+            <span class="water-chip"><span class="dot"></span>Per user · per day</span>
+          </div>
+          <div id="waterTrackerMount"><div class="muted small">Loading water tracker...</div></div>
+          <p class="water-disclaimer">Water needs are estimates. Follow medical advice from a qualified professional if you have a condition that affects fluid intake.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/water-page.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <style>
+    .auth-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); }
+    .auth-side { background: radial-gradient(circle at 80% 12%, rgba(52,211,153,.24), transparent 42%), linear-gradient(135deg, #022c22, #047857 55%, #10b981); color: #fff; border-right: 0; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+    .auth-side-body { max-width: 440px; margin: auto 0; padding: 40px 0; }
+    .auth-side-body h1 { font-family: var(--display); font-size: 2.2rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; margin: 18px 0 14px; }
+    .auth-side-body p { color: #d1fae5; line-height: 1.8; font-size: 1rem; }
+    .auth-bullets { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .auth-bullet { display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem; color: #d1fae5; }
+    .auth-bullet svg { width: 20px; height: 20px; color: #a7f3d0; flex-shrink: 0; margin-top: 1px; }
+    .auth-main { display: flex; align-items: center; justify-content: center; padding: 40px 24px; background: var(--bg); }
+    .auth-card { width: min(100%, 460px); padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow2); }
+    .auth-card-header { margin-bottom: 28px; }
+    .auth-card-header h2 { font-family: var(--display); font-size: 1.8rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .auth-card-header p { color: var(--text-muted); font-size: 0.95rem; }
+    .auth-alt { text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-top: 22px; }
+    .auth-alt a { font-weight: 700; }
+    .auth-footer-note { font-size: 0.78rem; color: var(--text-soft); line-height: 1.7; margin-top: 22px; text-align: center; }
+    .back-home { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); margin-bottom: 24px; text-decoration: none; }
+    .back-home:hover { color: var(--text); text-decoration: none; }
+    .password-hint { font-size: 0.78rem; color: var(--text-soft); margin-top: 6px; }
+    @media (max-width: 980px) { .auth-page { grid-template-columns: 1fr; } .auth-side { display: none; } .auth-main { min-height: 100vh; align-items: flex-start; padding-top: 32px; } }
+  </style>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-side">
+      <a class="brand" aria-label="MeraKhana AI home" href="index.html">
+        <img class="brand-logo" src="MeraKhana%20AI%20Healthy%20Scan%20Logo.png" alt="MeraKhana AI logo"></span>
+      </a>
+      <div class="auth-side-body">
+        <p class="eyebrow">Get started</p>
+        <h1>Make food tracking simple.</h1>
+        <p>Create your account to scan meals, save nutrition estimates, and build a personal food diary.</p>
+        <div class="auth-bullets">
+          <div class="auth-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Scan Pakistani and international foods</span></div>
+          <div class="auth-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Review and edit estimates before saving</span></div>
+          <div class="auth-bullet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg><span>Your own private diary and history</span></div>
+        </div>
+      </div>
+      <div class="small muted">© 2026 MeraKhana AI</div>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="back-home" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to home</a>
+        <div class="auth-card-header">
+          <h2>Create your account</h2>
+          <p>Start scanning food and tracking nutrition in minutes.</p>
+        </div>
+        <div id="configNotice" class="notice notice-info" style="display:none; margin-bottom:18px;">
+          <span class="notice-icon" aria-hidden="true">ℹ️</span>
+          <div><strong>Demo mode:</strong> Supabase is not configured yet. Your account will be stored locally on this device for testing. Add Supabase keys in <code>js/config.js</code> for real multi-device auth.</div>
+        </div>
+        <div id="authError" class="notice notice-error" style="display:none; margin-bottom:18px;" role="alert"></div>
+        <div id="authSuccess" class="notice notice-success" style="display:none; margin-bottom:18px;" role="status"></div>
+        <form id="signupForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full name</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <input class="form-input has-icon" type="text" id="fullName" name="fullName" autocomplete="name" placeholder="Your name" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 6-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span>
+              <input class="form-input has-icon" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <input class="form-input has-icon" type="password" id="password" name="password" autocomplete="new-password" placeholder="Create a password" required minlength="6">
+            </div>
+            <p class="password-hint">At least 6 characters.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm password</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <input class="form-input has-icon" type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Confirm your password" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="referralCode">Referral code <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <input class="form-input has-icon" type="text" id="referralCode" name="referralCode" autocomplete="off" placeholder="Enter referral code (e.g. MK-XXXX)" maxlength="32">
+            </div>
+            <p class="field-hint" id="referralHint" style="margin-top:8px;color:var(--muted);font-size:12px;">Get Rs 20 bonus + 3-day trial on signup. Add a referral code if you have one (optional).</p>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="signupBtn">Create account</button>
+        </form>
+        <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+        <p class="auth-footer-note">MeraKhana AI provides nutrition estimates for informational purposes and does not replace professional medical advice.</p>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { signUp, redirectIfAuthed, isDemoMode } from './js/auth.js';
+    import { getSavedReferral, ensureAffiliateProfile, captureReferralFromUrl } from './js/affiliate.js';
+    import { claimReferralReward, setPendingReferralCode, clearPendingReferralCode } from './js/wallet.js';
+    import { qs } from './js/app.js';
+
+    await redirectIfAuthed('dashboard.html');
+    captureReferralFromUrl();
+    const form = qs('#signupForm');
+    const errorBox = qs('#authError');
+    const successBox = qs('#authSuccess');
+    const btn = qs('#signupBtn');
+    const configNotice = qs('#configNotice');
+    const refInput = qs('#referralCode');
+    const refHint = qs('#referralHint');
+    if (isDemoMode()) configNotice.style.display = 'flex';
+
+    const savedRef = getSavedReferral();
+    if (refInput && savedRef?.code && !refInput.value) {
+      refInput.value = savedRef.code;
+      if (refHint) refHint.textContent = 'Referral code applied from your invite link. You can edit it before signup.';
+    }
+
+    function showError(msg) { errorBox.style.display = 'flex'; errorBox.textContent = msg; successBox.style.display = 'none'; }
+    function showSuccess(msg) { successBox.style.display = 'flex'; successBox.textContent = msg; errorBox.style.display = 'none'; }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none'; successBox.style.display = 'none';
+      const fullName = qs('#fullName').value.trim();
+      const email = qs('#email').value.trim();
+      const password = qs('#password').value;
+      const confirm = qs('#confirmPassword').value;
+      if (!fullName) return showError('Please enter your full name.');
+      if (!email) return showError('Please enter your email address.');
+      if (password.length < 6) return showError('Password must be at least 6 characters.');
+      if (password !== confirm) return showError('Passwords do not match.');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner spinner-white"></span><span>Creating account...</span>';
+      const typedRef = String(refInput?.value || '').trim().toUpperCase();
+      const refCode = typedRef || String(getSavedReferral()?.code || '').trim().toUpperCase() || null;
+
+      try {
+        const result = await signUp({ fullName, email, password });
+        let rewardNote = '';
+        if (result?.user) {
+          try { await ensureAffiliateProfile(result.user, refCode); } catch {}
+          if (refCode) setPendingReferralCode(email, refCode);
+          try {
+            const reward = await claimReferralReward({ code: refCode || '', sessionOrEmail: email });
+            const granted = reward.granted || reward.reason === 'already_rewarded' || reward.reason === 'already_claimed' || reward.reason === 'welcome_bonus';
+            if (granted) {
+              clearPendingReferralCode(email);
+              rewardNote = refCode
+                ? ' Referral bonus and 3-day trial applied to your account.'
+                : ' Welcome bonus and 3-day trial applied to your account.';
+            } else if (refCode && (reward.reason === 'invalid_code' || reward.reason === 'self_referral')) {
+              // invalid code: still grant welcome bonus locally/db fallback on next load; keep message clear
+              rewardNote = reward.reason === 'self_referral'
+                ? ' You cannot use your own referral code. Welcome bonus will be applied from your wallet.'
+                : ' Referral code was not valid. Welcome bonus will be applied from your wallet.';
+              // try no-code welcome grant
+              try { await claimReferralReward({ code: '', sessionOrEmail: email }); clearPendingReferralCode(email); } catch {}
+            } else {
+              rewardNote = ' Bonus and 3-day trial will be applied when you open your wallet.';
+            }
+          } catch {
+            rewardNote = ' Bonus and 3-day trial will be applied when you open your wallet.';
+          }
+        }
+        if (result.needsEmailConfirm) {
+          showSuccess(`Account created. Confirm your email, then log in.${rewardNote}`);
+          btn.disabled = false;
+          btn.textContent = 'Create account';
+          form.reset();
+        } else {
+          location.href = 'wallet.html?bonus=1';
+        }
+      } catch (err) {
+        showError(err.message || 'Could not create account.');
+        btn.disabled = false;
+        btn.textContent = 'Create account';
+      }
+    });
+  </script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/referral-capture.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>
+
+
+
+
+

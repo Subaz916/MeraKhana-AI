@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Diary — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Food Diary</div><div class="topbar-sub">Track meals and daily nutrition</div></div>
+        </div>
+        <div class="topbar-right">
+          <a class="btn btn-outline" href="recipe-builder.html">Recipe builder</a>
+          <button class="btn btn-primary" id="openAddModalBtn">Add food manually</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="diary-layout">
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daily log</h2>
+                <p class="card-sub">Meals saved for the selected day.</p>
+              </div>
+              <div class="date-nav">
+                <button class="date-nav-btn" id="prevDayBtn" aria-label="Previous day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+                <div class="date-nav-label" id="dateLabel">Today</div>
+                <button class="date-nav-btn" id="nextDayBtn" aria-label="Next day"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </div>
+
+            <div id="mealSections">
+              <div class="meal-section" data-meal="breakfast">
+                <div class="meal-section-header">
+                  <div class="meal-section-title">🍳 Breakfast <span class="meal-count-pill" id="count-breakfast">0</span></div>
+                  <div class="meal-section-meta" id="cal-breakfast">0 kcal</div>
+                </div>
+                <div class="meal-section-body" id="list-breakfast"><div class="diary-empty">No breakfast logged.</div></div>
+              </div>
+              <div class="meal-section" data-meal="lunch">
+                <div class="meal-section-header">
+                  <div class="meal-section-title">🥗 Lunch <span class="meal-count-pill" id="count-lunch">0</span></div>
+                  <div class="meal-section-meta" id="cal-lunch">0 kcal</div>
+                </div>
+                <div class="meal-section-body" id="list-lunch"><div class="diary-empty">No lunch logged.</div></div>
+              </div>
+              <div class="meal-section" data-meal="dinner">
+                <div class="meal-section-header">
+                  <div class="meal-section-title">🍽️ Dinner <span class="meal-count-pill" id="count-dinner">0</span></div>
+                  <div class="meal-section-meta" id="cal-dinner">0 kcal</div>
+                </div>
+                <div class="meal-section-body" id="list-dinner"><div class="diary-empty">No dinner logged.</div></div>
+              </div>
+              <div class="meal-section" data-meal="snack">
+                <div class="meal-section-header">
+                  <div class="meal-section-title">🍎 Snacks <span class="meal-count-pill" id="count-snack">0</span></div>
+                  <div class="meal-section-meta" id="cal-snack">0 kcal</div>
+                </div>
+                <div class="meal-section-body" id="list-snack"><div class="diary-empty">No snacks logged.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card card-pad section-gap">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Daily total</h2>
+                  <p class="card-sub">Estimated totals for this day.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="exportDiaryCsvBtn">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                  <span>Export CSV</span>
+                  <span class="mk-export-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg></span>
+                </button>
+              </div>
+              <div class="form-row" style="margin-bottom:10px;">
+                <div class="form-group" style="margin:0;"><label class="form-label" for="exportFromDate">From</label><input class="form-input" id="exportFromDate" type="date"></div>
+                <div class="form-group" style="margin:0;"><label class="form-label" for="exportToDate">To</label><input class="form-input" id="exportToDate" type="date"></div>
+              </div>
+              <p class="small muted" style="margin:-2px 0 12px;">Leave dates empty to export all diary data.</p>
+              <div class="summary-totals">
+                <div class="summary-total"><div class="label">Calories</div><div class="value" id="totalCalories">0 <span>kcal</span></div></div>
+                <div class="summary-total"><div class="label">Protein</div><div class="value" id="totalProtein">0 <span>g</span></div></div>
+                <div class="summary-total"><div class="label">Carbs</div><div class="value" id="totalCarbs">0 <span>g</span></div></div>
+                <div class="summary-total"><div class="label">Fat</div><div class="value" id="totalFat">0 <span>g</span></div></div>
+                <div class="summary-total"><div class="label">Fiber</div><div class="value" id="totalFiber">0 <span>g</span></div></div>
+                <div class="summary-total"><div class="label">Sodium</div><div class="value" id="totalSodium">0 <span>mg</span></div></div>
+              </div>
+              <div class="divider"></div>
+              <p class="small muted">Totals are estimates based on the servings you saved. Use them as a general guide.</p>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Quick add</h2>
+                  <p class="card-sub">Look up a food and save it.</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="quickName">Food name</label>
+                <input class="form-input" id="quickName" type="text" placeholder="e.g., Roti, Daal, Apple">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="quickGrams">Serving</label>
+                  <div style="display:flex; gap:8px;">
+                    <input class="form-input" id="quickGrams" type="number" min="1" max="5000" value="100">
+                    <select class="form-select" id="quickUnit" style="max-width:96px;">
+                      <option value="g">g</option>
+                      <option value="ml">ml</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="quickMeal">Meal</label>
+                  <select class="form-select" id="quickMeal">
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snack" selected>Snack</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-block" id="quickAddBtn">Look up &amp; add</button>
+              <p class="form-hint">Uses USDA lookup when available. You can edit entries after saving.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="addModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="addModalTitle">Add food manually</h2>
+          <p class="muted small" style="margin-top:4px;">Search nutrition by food name and serving size.</p>
+        </div>
+        <button class="modal-close" data-close-modal="addModal" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="addName">Food name</label>
+        <input class="form-input" id="addName" type="text" placeholder="e.g., Chicken Karahi">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="addGrams">Serving size</label>
+          <div style="display:flex; gap:8px;">
+            <input class="form-input" id="addGrams" type="number" min="1" max="5000" value="150">
+            <select class="form-select" id="addUnit" style="max-width:96px;">
+              <option value="g">g</option>
+              <option value="ml">ml</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addMeal">Meal</label>
+          <select class="form-select" id="addMeal">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="snack" selected>Snack</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="addDate">Date</label>
+        <input class="form-input" id="addDate" type="date">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close-modal="addModal">Cancel</button>
+        <button class="btn btn-primary" id="addModalSaveBtn">Look up &amp; save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="editModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="editModalTitle">Edit diary entry</h2>
+          <p class="muted small" style="margin-top:4px;">Update meal details and nutrition.</p>
+        </div>
+        <button class="modal-close" data-close-modal="editModal" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <input type="hidden" id="editId">
+      <div class="form-group">
+        <label class="form-label" for="editName">Food name</label>
+        <input class="form-input" id="editName" type="text">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="editGrams">Serving</label>
+          <div style="display:flex; gap:8px;">
+            <input class="form-input" id="editGrams" type="number" min="1" max="5000">
+            <select class="form-select" id="editUnit" style="max-width:96px;">
+              <option value="g">g</option>
+              <option value="ml">ml</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editMeal">Meal</label>
+          <select class="form-select" id="editMeal">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="snack">Snack</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="editCalories">Calories (kcal)</label>
+          <input class="form-input" id="editCalories" type="number" min="0" step="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editProtein">Protein (g)</label>
+          <input class="form-input" id="editProtein" type="number" min="0" step="0.1">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="editCarbs">Carbs (g)</label>
+          <input class="form-input" id="editCarbs" type="number" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editFat">Fat (g)</label>
+          <input class="form-input" id="editFat" type="number" min="0" step="0.1">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="deleteEntryBtn">Delete</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-outline" data-close-modal="editModal">Cancel</button>
+        <button class="btn btn-primary" id="saveEditBtn">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/diary.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>
+
+
+
+
+
+

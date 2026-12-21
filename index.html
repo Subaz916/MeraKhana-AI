@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MeraKhana AI — scan food photos to identify meals and get estimated nutrition information. Food-only, private, and easy to use.">
+  <meta name="theme-color" content="#0d1512">
+  <title>MeraKhana AI — AI Food Scanner & Nutrition Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="landing landing-v2">
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a class="brand" aria-label="MeraKhana AI home" href="index.html">
+        <img class="brand-logo" src="MeraKhana%20AI%20Healthy%20Scan%20Logo.png" alt="MeraKhana AI logo">
+      </a>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <div class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#why">Why us</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#daily">Daily view</a>
+        <a href="#foods">Foods</a>
+        <a href="#faq">FAQ</a>
+        <a href="#plans">Plans</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="login.html" class="mobile-only-link" style="display:none">Log in</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="login.html">Log in</a>
+        <a class="btn btn-primary" href="signup.html">Get started</a>
+      </div>
+    </nav>
+    <div class="nav-scrim" data-nav-scrim aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-pill"><span class="pulse-dot" aria-hidden="true"></span> Food-only AI nutrition scanner</p>
+          <h1>Know what’s on your plate. <span class="accent">In seconds.</span></h1>
+          <p class="hero-lead">Snap a photo of your meal and get an estimated nutrition breakdown. Track your daily food intake with a clean, private diary built for real life — including Pakistani and international foods.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="signup.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Start scanning food
+            </a>
+            <a class="btn btn-outline btn-lg" href="#how-it-works">See how it works</a>
+          </div>
+          <p class="hero-note">Free to start · No card required · Clear estimates, never hidden guesses</p>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Food-only analysis</span>
+            </div>
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Your data stays private</span>
+            </div>
+            <div class="trust-item">
+              <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span>Estimates, clearly labelled</span>
+            </div>
+            <div class="trust-item">
+              <span class="flag-pk" aria-hidden="true"><svg viewBox="0 0 900 600" focusable="false"><rect width="900" height="600" fill="#01411C"/><rect width="225" height="600" fill="#fff"/><circle cx="495" cy="300" r="128" fill="#fff"/><circle cx="538" cy="300" r="110" fill="#01411C"/><polygon fill="#fff" points="588,205 598,231 626,233 604,240 611,277 588,262 565,277 572,240 550,233 578,231"/></svg></span>
+              <span>Made for Pakistan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="App preview showing a food scan">
+          <div class="hero-scan-badge">
+            <div class="scan-badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <div class="scan-badge-title">Food identified</div>
+              <div class="scan-badge-sub">Chicken Biryani · 82% confidence</div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-media">
+              <img class="hero-food-img" src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=1200&auto=format&fit=crop" alt="A plate of biryani with herbs and spices" width="1200" height="900" loading="eager">
+              <span class="scan-beam" aria-hidden="true"></span>
+            </div>
+            <div class="hero-card-footer">
+              <div class="hcf-left">
+                <span class="hcf-dot" aria-hidden="true"></span>
+                <span class="hcf-text">Nutrition estimate ready</span>
+              </div>
+              <span class="hcf-pill">~350 g serving</span>
+            </div>
+          </div>
+          <div class="hero-nutrition-card" aria-label="Sample nutrition estimate">
+            <p class="hnc-title">Estimated nutrition</p>
+            <p class="hnc-food">Chicken Biryani</p>
+            <div class="hnc-row"><span>Calories</span><strong>520 kcal</strong></div>
+            <div class="hnc-row"><span>Protein</span><strong>28 g</strong></div>
+            <div class="hnc-row"><span>Carbs</span><strong>62 g</strong></div>
+            <div class="hnc-row"><span>Fat</span><strong>18 g</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container stats-band-wrap">
+      <div class="stats-band reveal" role="list" aria-label="Product highlights">
+        <div class="stat-cell" role="listitem"><strong>1 photo</strong><span>Full meal estimate</span></div>
+        <div class="stat-cell" role="listitem"><strong>g &amp; ml</strong><span>Grams or liquid portions</span></div>
+        <div class="stat-cell" role="listitem"><strong>USDA-backed</strong><span>Transparent nutrition source</span></div>
+        <div class="stat-cell" role="listitem"><strong>From PKR 49</strong><span>Weekly plans in local wallets</span></div>
+      </div>
+    </div>
+
+    <section class="lp-section lp-proof" id="why">
+      <div class="container">
+        <div class="lp-section-head reveal">
+          <span class="lp-kicker">Why MeraKhana</span>
+          <h2>Built for real meals, not generic food logs</h2>
+          <p>Estimates, portions, and local dishes stay understandable. You review every result before it becomes part of your day.</p>
+        </div>
+        <div class="lp-bento">
+          <article class="lp-bento-card lp-bento-large reveal">
+            <span class="lp-card-icon" aria-hidden="true">🍛</span>
+            <h3>Pakistani meals first</h3>
+            <p>Biryani, daal, karahi, roti, haleem, and everyday home food get practical serving estimates.</p>
+            <div class="lp-chip-row"><span>Biryani</span><span>Daal</span><span>Karahi</span><span>Roti</span><span>Haleem</span></div>
+          </article>
+          <article class="lp-bento-card reveal d1">
+            <span class="lp-card-icon" aria-hidden="true">◎</span>
+            <h3>Confidence shown</h3>
+            <p>See whether a match is strong or estimated. You can correct the food name and portion before saving.</p>
+            <div class="lp-meter"><span style="width:82%"></span></div>
+            <small>Clear match signal · no silent guesswork</small>
+          </article>
+          <article class="lp-bento-card reveal d2">
+            <span class="lp-card-icon" aria-hidden="true">◇</span>
+            <h3>Food-only focus</h3>
+            <p>The scanner rejects unrelated photos. No clutter, no random object detection, no distracting extras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="tech-strip" aria-label="Powered by trusted tools">
+      <div class="tech-track">
+        <span class="tech-item">USDA FoodData Central</span>
+        <span class="tech-item">Groq Vision AI</span>
+        <span class="tech-item">Supabase</span>
+        <span class="tech-item">JazzCash</span>
+        <span class="tech-item">Easypaisa</span>
+        <span class="tech-item">SadaPay</span>
+        <span class="tech-item">Zindigi</span>
+        <span class="tech-item">USDA FoodData Central</span>
+        <span class="tech-item">Groq Vision AI</span>
+        <span class="tech-item">Supabase</span>
+        <span class="tech-item">JazzCash</span>
+        <span class="tech-item">Easypaisa</span>
+        <span class="tech-item">SadaPay</span>
+        <span class="tech-item">Zindigi</span>
+      </div>
+    </div>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Features</p>
+          <h2 class="section-title">Everything you need to track meals</h2>
+          <p class="section-sub">A focused food scanner with nutrition tracking, AI coaching, and water reminders. No clutter, no unrelated scans — just food.</p>
+        </div>
+        <div class="features-grid">
+          <div class="card feature-card span-3 reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h3>AI food recognition</h3>
+            <p>Take a photo or upload an image. The AI identifies the food, estimates portion size, and flags uncertainty so you stay in control.</p>
+            <span class="feature-tag">Camera or upload</span>
+          </div>
+          <div class="card feature-card span-3 reveal d1">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <h3>Nutrition estimates</h3>
+            <p>Get calories, macros, and key nutrients from USDA FoodData Central. Values are calculated from your confirmed serving size and clearly labelled as estimates.</p>
+            <span class="feature-tag">USDA + fallback data</span>
+          </div>
+          <div class="card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+            </div>
+            <h3>AI coach</h3>
+            <p>Chat with an assistant that reads your real diary, targets, and water log. Ask what to eat next or request a daily summary.</p>
+            <a class="feature-tag" href="ai-coach.html">Open AI Coach</a>
+          </div>
+          <div class="card feature-card reveal d1">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+            </div>
+            <h3>Water reminders</h3>
+            <p>Set a personalized hydration goal, log quick cups, and get a reminder schedule based on your wake time, activity, and climate.</p>
+            <a class="feature-tag" href="water.html">Open Water Tracker</a>
+          </div>
+          <div class="card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            </div>
+            <h3>Daily food diary</h3>
+            <p>Save meals to breakfast, lunch, dinner, or snacks. Review your day, edit portions, and track your history over time.</p>
+          </div>
+          <div class="card feature-card reveal d1">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+            </div>
+            <h3>Liquid &amp; portion support</h3>
+            <p>Track drinks and dishes in grams or millilitres. Liquid items use density-aware estimates so milk, juice, and water stay sensible.</p>
+          </div>
+          <div class="card feature-card reveal d2">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Private by default</h3>
+            <p>Food-only scanning rejects unrelated images. Your diary and scan history belong to your account, not an ad network.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-daily" id="daily">
+      <div class="container lp-daily-grid">
+        <div class="lp-section-head reveal">
+          <span class="lp-kicker">Daily view</span>
+          <h2>One calm place for food, macros, and water</h2>
+          <p>Your dashboard keeps today’s totals, saved meals, and water reminders together. Open the scanner when you eat; everything else is already in place.</p>
+          <a class="btn btn-primary btn-lg" href="dashboard.html">See the dashboard</a>
+        </div>
+        <div class="lp-app-preview reveal d1" aria-label="Dashboard preview">
+          <div class="lp-preview-top"><span>Today</span><span class="lp-live">Live diary</span></div>
+          <div class="lp-preview-stats">
+            <div><span>Calories</span><strong>1,420</strong></div>
+            <div><span>Protein</span><strong>86 g</strong></div>
+            <div><span>Carbs</span><strong>142 g</strong></div>
+            <div><span>Fat</span><strong>44 g</strong></div>
+          </div>
+          <div class="lp-preview-row"><span class="lp-preview-dot"></span><span>Chicken biryani</span><strong>520 kcal</strong></div>
+          <div class="lp-preview-row"><span class="lp-preview-dot blue"></span><span>Water today</span><strong>1.5 L</strong></div>
+          <div class="lp-preview-row"><span class="lp-preview-dot gold"></span><span>AI coach</span><strong>Ready</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title">Three steps to a clearer plate</h2>
+          <p class="section-sub">Scan, confirm, and save. You always review the result before it counts.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="card step-card reveal">
+            <div class="step-num">1</div>
+            <h3>Scan your food</h3>
+            <p>Use your camera or upload a photo. The scanner accepts food images only and guides you if the photo isn't clear.</p>
+          </div>
+          <div class="card step-card reveal d1">
+            <div class="step-num">2</div>
+            <h3>Review the estimate</h3>
+            <p>Confirm the food name and serving size. MeraKhana AI calculates nutrition using USDA data and shows the source.</p>
+          </div>
+          <div class="card step-card reveal d2">
+            <div class="step-num">3</div>
+            <h3>Save to your diary</h3>
+            <p>Add the meal to your daily diary, see your totals, and look back at your food history whenever you need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="foods">
+      <div class="container foods-wrap">
+        <div class="reveal">
+          <p class="eyebrow">Built for real meals</p>
+          <h2 class="section-title">Pakistani favourites and everyday foods</h2>
+          <p class="section-sub">MeraKhana AI is designed to recognize common South Asian dishes alongside international meals. When a dish has no exact database match, we use a clearly labelled estimate — never a fake exact number.</p>
+          <div class="food-tags" aria-label="Supported food examples">
+            <span class="food-tag highlight">Chicken Biryani</span>
+            <span class="food-tag highlight">Nihari</span>
+            <span class="food-tag highlight">Haleem</span>
+            <span class="food-tag highlight">Chicken Karahi</span>
+            <span class="food-tag">Daal</span>
+            <span class="food-tag">Chapati / Roti</span>
+            <span class="food-tag">Paratha</span>
+            <span class="food-tag">Seekh Kebab</span>
+            <span class="food-tag">Samosa</span>
+            <span class="food-tag">Chana</span>
+            <span class="food-tag">Pulao</span>
+            <span class="food-tag">Salad</span>
+            <span class="food-tag">Rice</span>
+            <span class="food-tag">+ international foods</span>
+          </div>
+        </div>
+        <div class="foods-panel reveal d1">
+          <h3>Sample estimate</h3>
+          <p>Photo-based values are estimates. You can edit name and portion before saving.</p>
+          <div class="sample-row">
+            <div class="sample-left">
+              <div class="sample-emoji" aria-hidden="true">🍛</div>
+              <div>
+                <div class="sample-name">Daal Chawal <span class="confidence">High</span></div>
+                <div class="sample-meta">Estimated serving · 320 g</div>
+              </div>
+            </div>
+            <div class="sample-cal">410 kcal</div>
+          </div>
+          <div class="sample-row">
+            <div class="sample-left">
+              <div class="sample-emoji" aria-hidden="true">🍢</div>
+              <div>
+                <div class="sample-name">Chicken Tikka <span class="confidence">High</span></div>
+                <div class="sample-meta">Estimated serving · 150 g</div>
+              </div>
+            </div>
+            <div class="sample-cal">260 kcal</div>
+          </div>
+          <div class="sample-row">
+            <div class="sample-left">
+              <div class="sample-emoji" aria-hidden="true">🥗</div>
+              <div>
+                <div class="sample-name">Fresh Salad <span class="confidence">High</span></div>
+                <div class="sample-meta">Estimated serving · 180 g</div>
+              </div>
+            </div>
+            <div class="sample-cal">75 kcal</div>
+          </div>
+          <div class="sample-row">
+            <div class="sample-left">
+              <div class="sample-emoji" aria-hidden="true">🫓</div>
+              <div>
+                <div class="sample-name">Roti <span class="confidence">Medium</span></div>
+                <div class="sample-meta">Estimated serving · 1 piece (60 g)</div>
+              </div>
+            </div>
+            <div class="sample-cal">170 kcal</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-banner">
+      <div class="container">
+        <div class="trust-box reveal">
+          <div>
+            <p class="eyebrow" style="color:#bfe8d2;">Honest by design</p>
+            <h2>Nutrition guidance you can trust.</h2>
+            <p>MeraKhana AI gives practical estimates to help you understand your meals. It does not guess silently: it shows confidence, labels estimates, and lets you correct details before saving.</p>
+          </div>
+          <div class="trust-points">
+            <div class="trust-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              <span>Food-only scanning — non-food images are rejected.</span>
+            </div>
+            <div class="trust-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              <span>USDA-backed nutrition lookup with transparent source labels.</span>
+            </div>
+            <div class="trust-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              <span>No aggressive weight-loss targets. Balanced, neutral presentation.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-plans" id="plans">
+      <div class="container">
+        <div class="lp-section-head reveal">
+          <span class="lp-kicker">Plans</span>
+          <h2>Start free. Upgrade when it earns its place.</h2>
+          <p>Create an account, scan meals, and build your diary. Paid plans unlock higher usage and local wallet payment options.</p>
+        </div>
+        <div class="lp-plan-grid">
+          <article class="lp-plan-card reveal">
+            <span class="lp-plan-mark">Free</span>
+            <h3>Start with food scanning</h3>
+            <p>Set up your profile, scan meals, and see how estimates fit your routine.</p>
+            <a class="btn btn-outline" href="signup.html">Create free account</a>
+          </article>
+          <article class="lp-plan-card lp-plan-featured reveal d1">
+            <span class="lp-plan-mark">Most used</span>
+            <h3>Track every day</h3>
+            <p>More scans, a fuller diary, water reminders, and AI Coach guidance in one place.</p>
+            <a class="btn btn-primary" href="pricing.html">View all plans</a>
+          </article>
+          <article class="lp-plan-card reveal d2">
+            <span class="lp-plan-mark">Local payment</span>
+            <h3>Pay with your wallet</h3>
+            <p>JazzCash, Easypaisa, SadaPay, and Zindigi. Upload your screenshot, then activate after verification.</p>
+            <a class="btn btn-outline" href="wallet.html">Open wallet</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">Questions, answered</h2>
+          <p class="section-sub">What to expect from photo-based nutrition estimates.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>How accurate are the nutrition values?</summary>
+            <p>Values are estimates based on the identified food, your confirmed portion, and USDA data where available. Recipes vary, so treat numbers as a helpful guide — not a lab measurement.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I scan drinks and liquids?</summary>
+            <p>Yes. Liquids can be tracked in millilitres, and the estimate uses density-aware values so milk, juice, and water are handled sensibly.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it recognize Pakistani foods?</summary>
+            <p>Common dishes like biryani, nihari, haleem, karahi, daal, roti, and more are supported. When there is no exact match, MeraKhana AI uses a clearly labelled estimate.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do plans and payments work?</summary>
+            <p>Plans are priced in PKR and paid manually through JazzCash, Easypaisa, SadaPay, or Zindigi. Upload your payment screenshot, and the plan activates after verification. You can cancel instantly from your dashboard.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container reveal">
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Start scanning your meals today</h2>
+        <p>Create a free account and keep your food diary in one place.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="signup.html">Create free account</a>
+          <a class="btn btn-outline btn-lg" href="login.html">I already have an account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" aria-label="MeraKhana AI home" href="index.html">
+            <img class="brand-logo" src="MeraKhana%20AI%20Healthy%20Scan%20Logo.png" alt="MeraKhana AI logo">
+          </a>
+          <p>AI-powered food scanning and nutrition tracking. Food-only, private, and built for everyday meals.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#why">Why MeraKhana</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#daily">Daily view</a>
+          <a href="#foods">Supported foods</a>
+          <a href="#plans">Plans</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="signup.html">Create account</a>
+          <a href="login.html">Log in</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="footer-col">
+          <h4>Note</h4>
+          <a href="scanner.html?autocamera=1">Scan food</a>
+          <a href="diary.html">Food diary</a>
+          <a href="ai-coach.html">AI Coach</a>
+          <a href="water.html">Water Tracker</a>
+          <a href="history.html">History</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="made-in-pk"><span class="flag-pk" aria-hidden="true"><svg viewBox="0 0 900 600" focusable="false"><rect width="900" height="600" fill="#01411C"/><rect width="225" height="600" fill="#fff"/><circle cx="495" cy="300" r="128" fill="#fff"/><circle cx="538" cy="300" r="110" fill="#01411C"/><polygon fill="#fff" points="588,205 598,231 626,233 604,240 611,277 588,262 565,277 572,240 550,233 578,231"/></svg></span> © 2026 MeraKhana AI. All rights reserved.</span>
+        <span>Nutrition values are estimates and may vary by recipe and portion.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initMobileNav } from './js/app.js';
+    initMobileNav();
+
+    const mql = window.matchMedia('(max-width: 720px)');
+    const link = document.querySelector('.mobile-only-link');
+    function sync() { if (link) link.style.display = mql.matches ? '' : 'none'; }
+    mql.addEventListener('change', sync); sync();
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = document.querySelectorAll('.reveal');
+    if (reduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach(el => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => io.observe(el));
+    }
+  </script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/referral-capture.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>

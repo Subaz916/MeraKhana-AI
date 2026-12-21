@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mera Khana AI — Nutrition App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            urdu: ['Noto Nastaliq Urdu', 'serif']
+          },
+          colors: {
+            emerald: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064E3B',
+              950: '#022C22'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .ring-progress { transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(-90deg); transform-origin: 50% 50%; }
+    @keyframes waveDrift { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .wave-track { width: 200%; animation: waveDrift 5s linear infinite; }
+    .wave-track-slow { width: 200%; animation: waveDrift 8s linear infinite reverse; }
+    @keyframes bioScanSweep { 0% { top: 8%; opacity: 0.25; } 50% { top: 88%; opacity: 1; } 100% { top: 8%; opacity: 0.25; } }
+    .bio-laser { animation: bioScanSweep 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    @keyframes orbAura {
+      0%, 100% { box-shadow: 0 10px 30px rgba(5, 150, 105, 0.48), 0 0 0 0 rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 14px 38px rgba(16, 185, 129, 0.65), 0 0 0 9px rgba(16, 185, 129, 0); }
+    }
+    .center-orb-glow { animation: orbAura 2.8s infinite ease-in-out; }
+    @keyframes luxuryFadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .view-enter { animation: luxuryFadeUp 0.36s cubic-bezier(0.16, 1, 0.3, 1); }
+    .luxury-emerald-card {
+      background: radial-gradient(circle at 15% 15%, rgba(52, 211, 153, 0.32) 0%, transparent 45%), linear-gradient(135deg, #064E3B 0%, #047857 46%, #059669 100%);
+    }
+    .dark .luxury-emerald-card {
+      background: radial-gradient(circle at 15% 15%, rgba(52, 211, 153, 0.25) 0%, transparent 45%), linear-gradient(135deg, #022C22 0%, #064E3B 52%, #047857 100%);
+    }
+    .micro-grid { background-image: radial-gradient(rgba(5, 150, 105, 0.14) 1px, transparent 1px); background-size: 18px 18px; }
+    .dark .micro-grid { background-image: radial-gradient(rgba(52, 211, 153, 0.1) 1px, transparent 1px); background-size: 18px 18px; }
+  </style>
+</head>
+<body class="bg-slate-200/90 dark:bg-[#020504] text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300">
+  <div class="pointer-events-none fixed -top-28 -right-24 w-96 h-96 rounded-full bg-emerald-400/15 dark:bg-emerald-500/10 blur-3xl z-0"></div>
+  <div class="pointer-events-none fixed top-1/2 -left-32 w-96 h-96 rounded-full bg-teal-300/15 dark:bg-emerald-400/5 blur-3xl z-0"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#091310]/85 backdrop-blur-xl border-b border-emerald-950/[0.06] dark:border-emerald-500/10">
+      <div class="max-w-7xl mx-auto w-full px-4 lg:px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-600 to-emerald-400 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 relative shrink-0">
+            <i data-lucide="leaf" class="w-5 h-5"></i>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-[#091310]"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-display text-[15px] font-extrabold tracking-tight text-slate-900 dark:text-white leading-none truncate">Mera Khana <span class="text-emerald-600 dark:text-emerald-400">AI</span></span>
+              <span id="top-plan-badge" class="font-mono text-[9px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 uppercase">FREE</span>
+            </div>
+            <p class="font-urdu text-[11px] font-semibold text-emerald-700/80 dark:text-emerald-400/80 mt-0.5">میرا کھانا اے آئی • Nutrition App</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleGlobalCurrency()" title="Switch PKR / USD" class="group px-2.5 py-1.5 rounded-full bg-white dark:bg-[#0E1B17] border border-emerald-600/25 dark:border-emerald-500/30 shadow-sm flex items-center gap-1.5 active:scale-95 transition">
+            <span id="header-curr-pill" class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-600 text-white">PKR</span>
+            <span id="header-wallet-bal" class="font-mono text-xs font-extrabold text-slate-800 dark:text-emerald-300">Rs. 2,450</span>
+          </button>
+          <a href="dashboard.html" class="hidden sm:inline-flex px-3 py-2 rounded-full border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition">Dashboard</a>
+          <button id="theme-toggle-btn" aria-label="Toggle Theme" class="w-9 h-9 rounded-full bg-white dark:bg-[#0E1B17] border border-slate-200/80 dark:border-emerald-500/20 text-slate-700 dark:text-emerald-400 flex items-center justify-center shadow-sm hover:border-emerald-500/40 active:scale-95 transition">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex max-w-7xl mx-auto w-full px-6 pb-3 gap-2" aria-label="Luxury app tabs">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-tab-item active px-4 py-2 rounded-xl text-sm font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 transition">Home</button>
+        <button onclick="switchTab('coach')" data-tab="coach" class="nav-tab-item px-4 py-2 rounded-xl text-sm font-extrabold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">AI Coach</button>
+        <button onclick="switchTab('scan')" data-tab="scan" class="nav-tab-item px-4 py-2 rounded-xl text-sm font-extrabold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">AI Scan</button>
+        <button onclick="switchTab('affiliate')" data-tab="affiliate" class="nav-tab-item px-4 py-2 rounded-xl text-sm font-extrabold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">Affiliate</button>
+        <button onclick="switchTab('wallet')" data-tab="wallet" class="nav-tab-item px-4 py-2 rounded-xl text-sm font-extrabold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">Wallet</button>
+      </nav>
+    </header>
+
+    <main id="viewport-scroll" class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-4 pb-28 lg:pb-10 space-y-5">
+      <section id="view-home" class="view-enter space-y-5">
+        <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-5">
+          <div class="bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-950/[0.06] dark:border-emerald-500/15 shadow-[0_14px_38px_-14px_rgba(4,120,87,0.14)] relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Metabolic Telemetry</span>
+              </div>
+              <button onclick="switchTab('scan')" class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold flex items-center gap-1 hover:bg-emerald-100 transition">
+                <i data-lucide="scan-line" class="w-3 h-3"></i> Scan Meal
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="relative w-36 h-36 flex items-center justify-center shrink-0">
+                <svg class="w-36 h-36" viewBox="0 0 140 140">
+                  <defs>
+                    <linearGradient id="luxuryRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#064E3B" />
+                      <stop offset="55%" stop-color="#059669" />
+                      <stop offset="100%" stop-color="#34D399" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="70" cy="70" r="56" fill="none" stroke="currentColor" stroke-width="12" class="text-slate-100 dark:text-slate-800/80" />
+                  <circle id="home-calorie-ring" cx="70" cy="70" r="56" fill="none" stroke="url(#luxuryRingGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86" class="ring-progress" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-mono text-[9px] uppercase tracking-widest text-slate-400">Remaining</span>
+                  <span id="home-remaining-kcal" class="font-display text-2xl font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">710</span>
+                  <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">kcal left</span>
+                </div>
+              </div>
+              <div class="flex-1 space-y-2.5">
+                <div class="p-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-100 dark:border-emerald-500/10 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i data-lucide="utensils" class="w-3.5 h-3.5"></i></div>
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Consumed</span>
+                  </div>
+                  <span id="home-consumed-kcal" class="font-mono text-xs font-extrabold text-slate-900 dark:text-white">1,490 kcal</span>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-100 dark:border-emerald-500/10 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i data-lucide="target" class="w-3.5 h-3.5"></i></div>
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Daily Goal</span>
+                  </div>
+                  <span class="font-mono text-xs font-extrabold text-slate-900 dark:text-white">2,200 kcal</span>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-100 dark:border-emerald-500/10 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center"><i data-lucide="flame" class="w-3.5 h-3.5"></i></div>
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Active Burn</span>
+                  </div>
+                  <span class="font-mono text-xs font-extrabold text-rose-500">420 kcal</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-slate-100 dark:border-emerald-500/10">
+              <div>
+                <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-slate-500">Protein</span><span id="home-prot-text" class="font-mono text-emerald-600 dark:text-emerald-400">80/140g</span></div>
+                <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="home-prot-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-500" style="width: 57%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-slate-500">Carbs</span><span id="home-carb-text" class="font-mono text-amber-500">188/250g</span></div>
+                <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="home-carb-bar" class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: 75%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] font-bold mb-1"><span class="text-slate-500">Fats</span><span id="home-fat-text" class="font-mono text-sky-500">54/75g</span></div>
+                <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="home-fat-bar" class="h-full rounded-full bg-sky-500 transition-all duration-500" style="width: 72%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative rounded-[2.1rem] bg-white dark:bg-[#0B1613] border border-sky-500/20 overflow-hidden shadow-sm p-5">
+            <div id="hydro-wave-fill" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-sky-500/25 via-cyan-400/15 to-emerald-300/10 dark:from-sky-500/25 dark:to-emerald-500/10 transition-all duration-700 pointer-events-none" style="height: 70%">
+              <svg class="wave-track absolute -top-3 left-0 h-4 text-sky-400/40" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,40 C300,110 450,-20 600,40 C750,100 900,-10 1200,40 L1200,120 L0,120 Z" fill="currentColor"></path></svg>
+              <svg class="wave-track-slow absolute -top-2.5 left-0 h-3.5 text-emerald-400/30" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C250,0 450,110 600,50 C800,-10 950,90 1200,45 L1200,120 L0,120 Z" fill="currentColor"></path></svg>
+            </div>
+            <div class="relative z-10 flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono text-[10px] font-extrabold uppercase">Smart Hydration</span>
+                  <span id="hydro-pct-badge" class="font-mono text-[11px] font-extrabold text-slate-600 dark:text-slate-300">70%</span>
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1"><span id="hydro-ml-val">1,750</span> <span class="text-xs font-semibold text-slate-400">/ 2,500 ml</span></h3>
+                <p id="hydro-ai-nudge" class="text-[11px] font-medium text-slate-600 dark:text-slate-300 mt-0.5">AI Nudge: 3 glasses (750ml) left for peak focus</p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button onclick="logWaterIntake(250)" class="px-3.5 py-2 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-mono text-xs font-extrabold shadow-md shadow-sky-500/25 active:scale-95 transition">+250ml</button>
+                <button onclick="logWaterIntake(500)" class="px-3.5 py-2 rounded-2xl bg-white/90 dark:bg-[#0F1E1A] text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-500/30 font-mono text-xs font-extrabold active:scale-95 transition">+500ml</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-950/[0.06] dark:border-emerald-500/15 shadow-sm">
+          <div class="flex items-center justify-between mb-3.5">
+            <div>
+              <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Today's Meal Timeline</h3>
+              <p class="text-[11px] text-slate-400">AI-verified calorie & macro logs</p>
+            </div>
+            <span id="home-meal-count" class="font-mono text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">3 LOGGED</span>
+          </div>
+          <div id="home-meals-list" class="grid lg:grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+      <section id="view-coach" class="view-enter hidden flex flex-col h-[calc(100vh-190px)] min-h-[520px] lg:h-[690px]">
+        <div class="bg-white dark:bg-[#0B1613] rounded-[2rem] p-4 border border-emerald-500/20 shadow-sm mb-3 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-900 via-emerald-600 to-emerald-400 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 relative">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+              <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-[#0B1613] animate-ping"></span>
+            </div>
+            <div>
+              <h2 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">Mera Khana Neural Engine</h2>
+              <p class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online • Synced with Calories & Hydro</p>
+            </div>
+          </div>
+          <button onclick="resetCoachChat()" title="Clear Chat" class="p-2 rounded-xl bg-slate-100 dark:bg-[#11221D] text-slate-500 hover:text-emerald-600 transition"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>
+        </div>
+        <div id="coach-messages" class="flex-1 overflow-y-auto no-scrollbar space-y-3 px-1 pb-2"></div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar py-2 shrink-0">
+          <button onclick="sendCoachQuery('Analyze my calories today')" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0B1613] border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold whitespace-nowrap shadow-sm hover:bg-emerald-50 transition">📊 Analyze my calories today</button>
+          <button onclick="sendCoachQuery('How much water do I need?')" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0B1613] border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold whitespace-nowrap shadow-sm hover:bg-emerald-50 transition">💧 How much water do I need?</button>
+          <button onclick="sendCoachQuery('Desi high-protein dinner ideas')" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0B1613] border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold whitespace-nowrap shadow-sm hover:bg-emerald-50 transition">🍛 Desi high-protein dinner ideas</button>
+          <button onclick="sendCoachQuery('Am I in a calorie deficit?')" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0B1613] border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold whitespace-nowrap shadow-sm hover:bg-emerald-50 transition">🔥 Am I in a calorie deficit?</button>
+        </div>
+        <form id="coach-chat-form" class="flex items-center gap-2 pt-1 shrink-0">
+          <button type="button" onclick="simulateVoicePrompt()" title="Voice Input" class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-[#0F1E1A] border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 active:scale-95 transition"><i data-lucide="mic" class="w-4 h-4"></i></button>
+          <input type="text" id="coach-text-input" placeholder="Ask in English or Roman Urdu..." required class="flex-1 px-4 py-3 rounded-2xl text-xs font-medium bg-white dark:bg-[#0B1613] border border-slate-200 dark:border-emerald-500/20 focus:border-emerald-500 focus:outline-none shadow-sm">
+          <button type="submit" class="w-11 h-11 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg shadow-emerald-600/25 active:scale-95 transition shrink-0"><i data-lucide="send" class="w-4 h-4"></i></button>
+        </form>
+      </section>
+
+      <section id="view-scan" class="view-enter hidden space-y-5">
+        <div class="grid lg:grid-cols-[1.2fr_.8fr] gap-5">
+          <div class="relative rounded-[2.25rem] overflow-hidden bg-[#030B08] border-2 border-emerald-500/45 shadow-[0_22px_50px_-15px_rgba(5,150,105,0.35)]">
+            <div class="relative h-64 w-full bg-[radial-gradient(circle_at_center,#064E3B_0%,#020806_100%)] flex flex-col items-center justify-center p-5 overflow-hidden">
+              <div class="absolute inset-0 micro-grid opacity-40"></div>
+              <div class="absolute top-4 left-4 w-8 h-8 border-t-[3px] border-l-[3px] border-emerald-400 rounded-tl-2xl"></div>
+              <div class="absolute top-4 right-4 w-8 h-8 border-t-[3px] border-r-[3px] border-emerald-400 rounded-tr-2xl"></div>
+              <div class="absolute bottom-4 left-4 w-8 h-8 border-b-[3px] border-l-[3px] border-emerald-400 rounded-bl-2xl"></div>
+              <div class="absolute bottom-4 right-4 w-8 h-8 border-b-[3px] border-r-[3px] border-emerald-400 rounded-br-2xl"></div>
+              <div class="absolute top-4 inset-x-14 flex items-center justify-between font-mono text-[9px] text-emerald-300 uppercase tracking-widest">
+                <span>BIO-VISION v5.0</span>
+                <span id="scan-confidence-pill" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 font-extrabold">99.2% AI MATCH</span>
+              </div>
+              <div class="bio-laser absolute inset-x-5 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_18px_#34D399]"></div>
+              <div class="relative z-10 text-center">
+                <div class="w-20 h-20 rounded-full border border-dashed border-emerald-400/70 bg-emerald-500/15 backdrop-blur-md flex items-center justify-center mx-auto mb-2 shadow-[0_0_30px_rgba(16,185,129,0.25)]"><span id="scan-reticle-emoji" class="text-4xl">🍛</span></div>
+                <h3 id="scan-reticle-title" class="font-display text-base font-extrabold text-white tracking-tight">Chicken Karahi & 1 Tandoori Roti</h3>
+                <p id="scan-reticle-sub" class="font-mono text-[10px] text-emerald-300/85 mt-0.5">680 kcal • 42g P • 54g C • 30g F</p>
+              </div>
+              <label class="absolute bottom-3.5 right-14 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-[10px] font-bold cursor-pointer flex items-center gap-1.5 transition">
+                <i data-lucide="camera" class="w-3 h-3 text-emerald-300"></i> Snap / Upload
+                <input type="file" accept="image/*" class="hidden" onchange="handleCustomPhotoScan(event)">
+              </label>
+            </div>
+            <div class="bg-white dark:bg-[#0B1613] p-4 space-y-3">
+              <div class="flex gap-2">
+                <input type="text" id="custom-food-query" placeholder="Type or snap any dish (e.g. Nihari, Haleem)..." class="flex-1 px-3.5 py-2.5 rounded-2xl text-xs font-semibold bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200 dark:border-emerald-500/20 focus:border-emerald-500 focus:outline-none">
+                <button onclick="analyzeCustomFoodQuery()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md shadow-emerald-600/20 active:scale-95 transition">Analyze</button>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button onclick="setScanPortion(0.5)" data-portion="0.5" class="portion-pill py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200/80 dark:border-emerald-500/15 font-mono text-[10px] font-extrabold text-slate-600 dark:text-slate-300 transition">0.5x Half</button>
+                <button onclick="setScanPortion(1)" data-portion="1" class="portion-pill active py-2 rounded-xl bg-emerald-600 text-white font-mono text-[10px] font-extrabold shadow-sm transition">1.0x Reg</button>
+                <button onclick="setScanPortion(1.5)" data-portion="1.5" class="portion-pill py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200/80 dark:border-emerald-500/15 font-mono text-[10px] font-extrabold text-slate-600 dark:text-slate-300 transition">1.5x Lrg</button>
+                <button onclick="setScanPortion(2)" data-portion="2" class="portion-pill py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200/80 dark:border-emerald-500/15 font-mono text-[10px] font-extrabold text-slate-600 dark:text-slate-300 transition">2.0x Dbl</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-2 px-1">
+                <span class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Instant AI Meal Presets</span>
+                <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">Tap to Scan</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5" id="scan-presets-grid"></div>
+            </div>
+            <div class="bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border-2 border-emerald-500/35 shadow-lg space-y-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="font-mono text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">AI Telemetry Locked</span>
+                  <h3 id="scan-card-title" class="font-display text-base font-extrabold text-slate-900 dark:text-white mt-1.5">Chicken Karahi & 1 Tandoori Roti</h3>
+                  <p id="scan-card-portion" class="text-[11px] text-slate-500 dark:text-slate-400">1.0x Regular Serving</p>
+                </div>
+                <div class="px-3.5 py-2 rounded-2xl bg-emerald-900 text-white dark:bg-emerald-500/20 dark:text-emerald-300 text-right shrink-0">
+                  <span id="scan-card-kcal" class="font-mono text-2xl font-extrabold leading-none">680</span>
+                  <p class="font-mono text-[9px] uppercase tracking-widest opacity-80 mt-0.5">KCAL</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] text-center border border-slate-100 dark:border-emerald-500/10"><span class="text-[10px] font-bold text-slate-400 uppercase">Protein</span><p id="scan-card-prot" class="font-mono text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">42g</p></div>
+                <div class="p-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] text-center border border-slate-100 dark:border-emerald-500/10"><span class="text-[10px] font-bold text-slate-400 uppercase">Carbs</span><p id="scan-card-carb" class="font-mono text-sm font-extrabold text-amber-500 mt-0.5">54g</p></div>
+                <div class="p-2.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] text-center border border-slate-100 dark:border-emerald-500/10"><span class="text-[10px] font-bold text-slate-400 uppercase">Fats</span><p id="scan-card-fat" class="font-mono text-sm font-extrabold text-sky-500 mt-0.5">30g</p></div>
+              </div>
+              <button onclick="saveScannedMealToDailyLog()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-900 via-emerald-600 to-emerald-500 hover:brightness-110 text-white font-extrabold text-xs shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Save Calories to Daily Log • کیلوریز سیو کریں</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-affiliate" class="view-enter hidden space-y-5">
+        <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-5">
+          <div class="luxury-emerald-card rounded-[2.25rem] p-5 text-white shadow-xl shadow-emerald-900/25 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-white/10 blur-lg"></div>
+            <div class="absolute -left-10 -bottom-14 w-40 h-40 rounded-full bg-emerald-300/15 blur-lg"></div>
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md font-mono text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5 text-emerald-200"></i> Partner Studio</span>
+              <span id="aff-rate-badge" class="px-3 py-1 rounded-full bg-emerald-400/25 border border-emerald-200/30 font-mono text-[11px] font-extrabold">Rs. 20 / Referral</span>
+            </div>
+            <div class="relative z-10 my-5">
+              <p class="text-[11px] font-medium text-emerald-100/90">Available Affiliate Commission</p>
+              <h2 id="aff-total-earnings" class="font-display text-4xl font-extrabold tracking-tight mt-0.5">Rs. 80</h2>
+              <div class="flex items-center gap-4 mt-2 text-xs text-emerald-100">
+                <span><strong id="aff-ref-count" class="font-mono text-white">4</strong> Verified Friends</span>
+                <span>•</span>
+                <span>Lifetime Earned: <strong id="aff-lifetime-earned" class="font-mono text-white">Rs. 140</strong></span>
+              </div>
+            </div>
+            <button onclick="openTransferCommissionModal()" class="relative z-10 w-full py-3.5 rounded-2xl bg-white text-emerald-950 hover:bg-emerald-50 font-extrabold text-xs shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
+              <i data-lucide="arrow-right-left" class="w-4 h-4 text-emerald-700"></i>
+              <span>Transfer Commission to Wallet</span>
+            </button>
+          </div>
+
+          <div class="bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-950/[0.06] dark:border-emerald-500/15 shadow-sm space-y-3.5">
+            <div>
+              <h3 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">Your Partner Invite Code</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Share your code and earn flat <strong>Rs. 20</strong> per friend signup</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-emerald-500/20 flex items-center justify-between">
+              <div>
+                <p class="font-mono text-[10px] text-slate-400 uppercase">Invite Code & Link</p>
+                <p class="font-mono text-sm font-extrabold text-emerald-700 dark:text-emerald-400 tracking-wider mt-0.5">MK-AI-786</p>
+                <p class="text-[10px] text-slate-400 truncate">merakhana.ai/invite/MK-AI-786</p>
+              </div>
+              <button onclick="copyPartnerLink()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm active:scale-95 transition"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy</button>
+            </div>
+            <button onclick="simulateNewReferral()" class="w-full py-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 text-emerald-800 dark:text-emerald-300 border border-emerald-500/25 text-xs font-extrabold flex items-center justify-center gap-2 active:scale-[0.98] transition">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span id="sim-ref-btn-text">Simulate New Referral (+Rs. 20)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-950/[0.06] dark:border-emerald-500/15 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">Referred Network</h3>
+            <span class="font-mono text-[10px] font-bold text-emerald-600 dark:text-emerald-400">VERIFIED LIST</span>
+          </div>
+          <div id="affiliate-network-list" class="grid lg:grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+      <section id="view-wallet" class="view-enter hidden space-y-5">
+        <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-5">
+          <div class="luxury-emerald-card rounded-[2.25rem] p-5 text-white shadow-xl shadow-emerald-900/25 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 blur-md"></div>
+            <div class="relative z-10 flex items-center justify-between">
+              <div class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-200"></i><span class="font-mono text-[10px] font-extrabold uppercase tracking-widest text-emerald-100">Mera Khana Vault</span></div>
+              <button onclick="toggleGlobalCurrency()" class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md font-mono text-[10px] font-extrabold flex items-center gap-1.5 transition"><i data-lucide="arrow-left-right" class="w-3 h-3"></i><span class="curr-active-text">PKR</span> ⇄ <span class="curr-alt-text">USD</span></button>
+            </div>
+            <div class="relative z-10 my-5">
+              <p class="text-[11px] text-emerald-100/90">Total Vault Balance</p>
+              <h2 id="wallet-main-balance" class="font-display text-4xl font-extrabold tracking-tight mt-0.5">Rs. 2,450</h2>
+              <p id="wallet-converted-sub" class="font-mono text-[11px] text-emerald-200 mt-1">≈ $8.81 USD • Rate: 1 USD = 278 PKR</p>
+            </div>
+            <div class="relative z-10 grid grid-cols-2 gap-2.5">
+              <button onclick="openModal('modal-add-funds')" class="py-3 rounded-2xl bg-white text-emerald-950 hover:bg-emerald-50 font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 active:scale-95 transition"><i data-lucide="plus-circle" class="w-4 h-4 text-emerald-700"></i> Add Funds</button>
+              <button onclick="openWithdrawDrawer()" class="py-3 rounded-2xl bg-emerald-950/55 hover:bg-emerald-950/75 border border-white/25 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"><i data-lucide="arrow-up-right" class="w-4 h-4"></i> Withdraw</button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-950/[0.06] dark:border-emerald-500/15 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-sm font-extrabold text-slate-900 dark:text-white">Recent Wallet Ledger</h3>
+              <span class="font-mono text-[10px] text-slate-400">ENCRYPTED</span>
+            </div>
+            <div id="wallet-ledger-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1 gap-3 flex-wrap">
+            <div><h3 class="font-display text-base font-extrabold text-slate-900 dark:text-white">Membership Tiers</h3><p class="text-[11px] text-slate-400">Pay via App Wallet, JazzCash or EasyPaisa</p></div>
+            <div class="p-1 rounded-full bg-white dark:bg-[#0B1613] border border-slate-200/80 dark:border-emerald-500/20 flex items-center text-[10px] font-extrabold">
+              <button id="cycle-monthly" onclick="setPlanCycle('monthly')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white transition">Monthly</button>
+              <button id="cycle-yearly" onclick="setPlanCycle('yearly')" class="px-2.5 py-1 rounded-full text-slate-500 dark:text-slate-400 transition">Yearly -20%</button>
+            </div>
+          </div>
+          <div class="grid lg:grid-cols-3 gap-3">
+            <div class="bg-white dark:bg-[#0B1613] rounded-[2rem] p-4 border border-slate-200/80 dark:border-emerald-500/15 shadow-sm">
+              <div class="flex items-start justify-between">
+                <div><span class="font-mono text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tier 01</span><h4 class="font-display text-base font-extrabold mt-1">Starter Free</h4></div>
+                <div class="text-right"><p id="tier-price-free" class="font-mono text-lg font-extrabold">Rs. 0</p><p class="text-[10px] text-slate-400">Forever Free</p></div>
+              </div>
+              <ul class="mt-2.5 space-y-1 text-[11px] text-slate-600 dark:text-slate-300"><li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i> 3 AI Scans/day, Basic Hydration Tracker, Standard Log</li></ul>
+              <button id="tier-btn-FREE" onclick="selectStarterFree()" class="mt-3 w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-extrabold">Active Plan</button>
+            </div>
+            <div class="bg-white dark:bg-[#0B1613] rounded-[2rem] p-4 border-2 border-emerald-500 shadow-lg shadow-emerald-600/10 relative">
+              <span class="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[9px] font-extrabold uppercase shadow">Popular</span>
+              <div class="flex items-start justify-between">
+                <div><span class="font-mono text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">Tier 02</span><h4 class="font-display text-base font-extrabold mt-1">Pro AI Vision</h4></div>
+                <div class="text-right"><p id="tier-price-pro" class="font-mono text-lg font-extrabold text-emerald-600 dark:text-emerald-400">Rs. 499</p><p id="tier-period-pro" class="text-[10px] text-slate-400">/ month</p></div>
+              </div>
+              <ul class="mt-2.5 space-y-1 text-[11px] text-slate-600 dark:text-slate-300"><li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i> Unlimited AI Calorie Scans & Full Macro Breakdown</li><li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i> Full AI Nutrition & Hydration Coach Access</li></ul>
+              <button id="tier-btn-PRO" onclick="openSubscriptionCheckout('Pro AI Vision', 'PRO', 499)" class="mt-3 w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md shadow-emerald-600/20 active:scale-95 transition">Subscribe Pro AI Vision</button>
+            </div>
+            <div class="bg-white dark:bg-[#0B1613] rounded-[2rem] p-4 border border-slate-200/80 dark:border-emerald-500/15 shadow-sm">
+              <div class="flex items-start justify-between">
+                <div><span class="font-mono text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400">Tier 03 • VIP</span><h4 class="font-display text-base font-extrabold mt-1">Ultra Metabolic VIP</h4></div>
+                <div class="text-right"><p id="tier-price-ultra" class="font-mono text-lg font-extrabold">Rs. 999</p><p id="tier-period-ultra" class="text-[10px] text-slate-400">/ month</p></div>
+              </div>
+              <ul class="mt-2.5 space-y-1 text-[11px] text-slate-600 dark:text-slate-300"><li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i> Custom Desi Diet Plans & Priority AI Coach</li><li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i> 2x Affiliate Bonus Boost & Export Reports</li></ul>
+              <button id="tier-btn-ULTRA" onclick="openSubscriptionCheckout('Ultra Metabolic VIP', 'ULTRA', 999)" class="mt-3 w-full py-3 rounded-2xl bg-slate-900 dark:bg-emerald-500/20 dark:text-emerald-300 text-white text-xs font-extrabold hover:opacity-90 active:scale-95 transition">Subscribe Ultra VIP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="lg:hidden fixed bottom-3 inset-x-3 z-40">
+      <nav class="relative bg-white/92 dark:bg-[#0B1714]/95 backdrop-blur-2xl border border-emerald-950/10 dark:border-emerald-500/20 rounded-[2.1rem] px-1.5 py-2 shadow-[0_18px_45px_-12px_rgba(4,120,87,0.28)] grid grid-cols-5 items-center">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-tab-item active flex flex-col items-center justify-center gap-0.5 py-1 text-emerald-600 dark:text-emerald-400 transition"><i data-lucide="layout-grid" class="w-5 h-5"></i><span class="text-[9px] font-extrabold">Home</span></button>
+        <button onclick="switchTab('coach')" data-tab="coach" class="nav-tab-item flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 transition"><i data-lucide="bot" class="w-5 h-5"></i><span class="text-[9px] font-bold">AI Coach</span></button>
+        <div class="flex flex-col items-center justify-center -mt-7">
+          <button onclick="switchTab('scan')" data-tab="scan" aria-label="AI Food Scanner" class="center-tab center-orb-glow w-[62px] h-[62px] rounded-[1.4rem] bg-gradient-to-tr from-emerald-900 via-emerald-600 to-emerald-400 text-white ring-4 ring-[#F8FAFC] dark:ring-[#060D0B] flex items-center justify-center hover:scale-105 active:scale-95 transition"><i data-lucide="scan-line" class="w-7 h-7"></i></button>
+          <span class="text-[9px] font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">AI Scan</span>
+        </div>
+        <button onclick="switchTab('affiliate')" data-tab="affiliate" class="nav-tab-item flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 transition"><i data-lucide="users" class="w-5 h-5"></i><span class="text-[9px] font-bold">Affiliate</span></button>
+        <button onclick="switchTab('wallet')" data-tab="wallet" class="nav-tab-item flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 transition"><i data-lucide="wallet" class="w-5 h-5"></i><span class="text-[9px] font-bold">Wallet</span></button>
+      </nav>
+    </div>
+
+    <div id="modal-transfer-commission" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-500/30 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div><span class="font-mono text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">Partner Payout</span><h3 class="font-display text-base font-extrabold">Transfer to Main Wallet</h3></div>
+          <button onclick="closeModal('modal-transfer-commission')" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-between"><span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Commission Ready:</span><span id="modal-comm-amount" class="font-mono text-xl font-extrabold text-emerald-700 dark:text-emerald-400">Rs. 80</span></div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Funds move instantly to your Mera Khana Vault for plans or withdrawal.</p>
+        <button onclick="confirmTransferCommission()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-lg shadow-emerald-600/25 active:scale-95 transition">Confirm Instant Transfer</button>
+      </div>
+    </div>
+
+    <div id="modal-add-funds" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-500/30 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between"><h3 class="font-display text-base font-extrabold">Add Funds to Vault</h3><button onclick="closeModal('modal-add-funds')" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="document.getElementById('deposit-pkr-input').value=500" class="py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-extrabold">+Rs. 500</button>
+          <button onclick="document.getElementById('deposit-pkr-input').value=1000" class="py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-extrabold">+Rs. 1,000</button>
+          <button onclick="document.getElementById('deposit-pkr-input').value=2500" class="py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-extrabold">+Rs. 2,500</button>
+        </div>
+        <input type="number" id="deposit-pkr-input" value="1000" min="100" class="w-full px-4 py-3 rounded-2xl font-mono text-sm font-extrabold bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200 dark:border-emerald-500/20 focus:border-emerald-500 focus:outline-none" placeholder="Amount in PKR">
+        <select id="deposit-method-select" class="w-full px-4 py-3 rounded-2xl text-xs font-bold bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200 dark:border-emerald-500/20"><option value="JazzCash">JazzCash Mobile Account</option><option value="EasyPaisa">EasyPaisa Mobile Account</option><option value="SadaPay / NayaPay">SadaPay / NayaPay</option><option value="Debit / Credit Card">Visa / Mastercard</option></select>
+        <button onclick="processAddFunds()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-lg shadow-emerald-600/25 active:scale-95 transition">Confirm Instant Deposit</button>
+      </div>
+    </div>
+
+    <div id="modal-withdraw" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-500/30 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between"><div><span class="font-mono text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">Instant Payout</span><h3 class="font-display text-base font-extrabold">Withdraw Vault Funds</h3></div><button onclick="closeModal('modal-withdraw')" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+        <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/12 flex justify-between items-center text-xs"><span class="text-slate-600 dark:text-slate-300">Available Balance:</span><span id="withdraw-max-text" class="font-mono font-extrabold text-emerald-700 dark:text-emerald-400">Rs. 2,450</span></div>
+        <select id="withdraw-gateway" class="w-full px-4 py-3 rounded-2xl text-xs font-bold bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200 dark:border-emerald-500/20"><option value="JazzCash Mobile Account">JazzCash Mobile Account</option><option value="EasyPaisa Account">EasyPaisa Account</option><option value="Bank IBFT">Bank Account (IBFT)</option></select>
+        <input type="text" id="withdraw-acc-number" placeholder="Account / Mobile Number" class="w-full px-4 py-3 rounded-2xl text-xs font-semibold bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200 dark:border-emerald-500/20 focus:border-emerald-500 focus:outline-none">
+        <input type="number" id="withdraw-pkr-input" placeholder="Amount in PKR (Min Rs. 100)" class="w-full px-4 py-3 rounded-2xl font-mono text-sm font-extrabold bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200 dark:border-emerald-500/20 focus:border-emerald-500 focus:outline-none">
+        <button onclick="processWithdraw()" class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white font-extrabold text-xs shadow-lg active:scale-95 transition">Submit Withdrawal Request</button>
+      </div>
+    </div>
+
+    <div id="modal-sub-checkout" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white dark:bg-[#0B1613] rounded-[2.1rem] p-5 border border-emerald-500/30 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between"><div><span class="font-mono text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">Upgrade Plan</span><h3 id="sub-modal-title" class="font-display text-base font-extrabold">Pro AI Vision</h3></div><button onclick="closeModal('modal-sub-checkout')" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/12 border border-emerald-500/20 flex items-center justify-between"><span class="text-xs font-semibold">Total Payable</span><span id="sub-modal-amount" class="font-mono text-lg font-extrabold text-emerald-700 dark:text-emerald-400">Rs. 499</span></div>
+        <div class="space-y-1.5"><label class="text-xs font-bold text-slate-500">Payment Method:</label><select id="sub-payment-method" class="w-full px-4 py-3 rounded-2xl text-xs font-bold bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200 dark:border-emerald-500/20"><option value="App Wallet Balance">App Wallet Balance</option><option value="JazzCash">JazzCash Mobile Account</option><option value="EasyPaisa">EasyPaisa Mobile Account</option></select></div>
+        <button onclick="confirmSubscriptionPurchase()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-lg shadow-emerald-600/25 active:scale-95 transition">Confirm & Activate Plan</button>
+      </div>
+    </div>
+
+    <div id="luxury-toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-emerald-600 text-white px-4 py-2.5 rounded-full text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2 whitespace-nowrap">
+      <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 dark:text-white"></i>
+      <span id="luxury-toast-text">Action completed</span>
+    </div>
+  </div>
+
+  <script>
+    const appState = {
+      currency: 'PKR',
+      usdRate: 278,
+      billingCycle: 'monthly',
+      activeTier: 'FREE',
+      calorieTarget: 2200,
+      waterMl: 1750,
+      waterTargetMl: 2500,
+      loggedMeals: [
+        { id: 1, name: 'Anda Paratha & Karak Chai', time: '08:30 AM', calories: 460, protein: 16, carbs: 44, fats: 24, emoji: '🫓' },
+        { id: 2, name: 'Lahore Beef Biryani Plate', time: '01:45 PM', calories: 790, protein: 34, carbs: 92, fats: 28, emoji: '🍚' },
+        { id: 3, name: 'Fresh Fruit Chaat Bowl', time: '05:15 PM', calories: 240, protein: 30, carbs: 52, fats: 2, emoji: '🥗' }
+      ],
+      selectedPresetIndex: 0,
+      portionMultiplier: 1,
+      customDishOverride: null,
+      commissionRatePkr: 20,
+      availableCommissionPkr: 80,
+      lifetimeCommissionPkr: 140,
+      referrals: [
+        { name: 'Ayesha K.', date: 'Dec 16, 2026', status: 'Verified', earnedPkr: 20 },
+        { name: 'Bilal M.', date: 'Dec 15, 2026', status: 'Verified', earnedPkr: 20 },
+        { name: 'Hamza R.', date: 'Dec 13, 2026', status: 'Verified', earnedPkr: 20 },
+        { name: 'Zainab T.', date: 'Dec 11, 2026', status: 'Verified', earnedPkr: 20 }
+      ],
+      walletBalancePkr: 2450,
+      ledger: [
+        { id: 101, title: 'JazzCash Vault Top-Up', date: 'Dec 16, 2026', amountPkr: 2000, direction: 'in' },
+        { id: 102, title: 'Affiliate Transfer (3 x Rs. 20)', date: 'Dec 12, 2026', amountPkr: 60, direction: 'in' },
+        { id: 103, title: 'Welcome Bonus Credit', date: 'Dec 08, 2026', amountPkr: 390, direction: 'in' }
+      ],
+      checkoutDraft: { title: '', code: '', pricePkr: 0 }
+    };
+
+    const mealPresets = [
+      { name: 'Chicken Karahi & 1 Tandoori Roti', calories: 680, protein: 42, carbs: 54, fats: 30, emoji: '🍛', tag: 'Desi Classic' },
+      { name: 'Lahore Beef Biryani Plate', calories: 790, protein: 34, carbs: 92, fats: 28, emoji: '🍚', tag: 'Spiced Rice' },
+      { name: 'Avocado & Grilled Chicken Bowl', calories: 460, protein: 44, carbs: 26, fats: 19, emoji: '🥙', tag: 'Lean Protein' },
+      { name: 'Fresh Fruit Chaat Bowl', calories: 240, protein: 4, carbs: 52, fats: 2, emoji: '🥗', tag: 'Antioxidant' },
+      { name: 'Zinger Burger & Fries', calories: 840, protein: 31, carbs: 88, fats: 39, emoji: '🍔', tag: 'Fast Food' }
+    ];
+
+    const demoNames = ['Usman S.', 'Fatima N.', 'Ali Z.', 'Hira Q.', 'Daniyal K.', 'Mahnoor A.'];
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function formatCurrency(pkrAmount, overrideCurr = null) {
+      const c = overrideCurr || appState.currency;
+      if (c === 'PKR') return `Rs. ${Math.round(pkrAmount).toLocaleString()}`;
+      return `$${(pkrAmount / appState.usdRate).toFixed(2)}`;
+    }
+
+    function toggleGlobalCurrency() {
+      appState.currency = appState.currency === 'PKR' ? 'USD' : 'PKR';
+      refreshEntireUI();
+      triggerToast(`Switched currency to ${appState.currency}`);
+    }
+
+    function switchTab(tabKey) {
+      ['home', 'coach', 'scan', 'affiliate', 'wallet'].forEach(key => {
+        document.getElementById(`view-${key}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${tabKey}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab-item').forEach(btn => {
+        if (btn.dataset.tab === tabKey) {
+          btn.classList.add('active', 'text-emerald-600', 'dark:text-emerald-400', 'bg-emerald-50', 'dark:bg-emerald-500/10');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('active', 'text-emerald-600', 'dark:text-emerald-400', 'bg-emerald-50', 'dark:bg-emerald-500/10');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      const centerTab = document.querySelector('.center-tab');
+      if (centerTab) {
+        if (tabKey === 'scan') centerTab.classList.add('ring-4', 'ring-emerald-400/40');
+        else centerTab.classList.remove('ring-4', 'ring-emerald-400/40');
+      }
+      document.getElementById('viewport-scroll').scrollTop = 0;
+      lucide.createIcons();
+    }
+
+    function refreshEntireUI() {
+      document.getElementById('header-curr-pill').textContent = appState.currency;
+      document.getElementById('header-wallet-bal').textContent = formatCurrency(appState.walletBalancePkr);
+      document.getElementById('top-plan-badge').textContent = appState.activeTier;
+      document.querySelectorAll('.curr-active-text').forEach(el => el.textContent = appState.currency);
+      document.querySelectorAll('.curr-alt-text').forEach(el => el.textContent = appState.currency === 'PKR' ? 'USD' : 'PKR');
+      renderHomeCommandCenter();
+      updateScannerReadout();
+      renderAffiliateStudio();
+      renderWalletAndPlans();
+      lucide.createIcons();
+    }
+
+    function renderHomeCommandCenter() {
+      const consumed = appState.loggedMeals.reduce((s, m) => s + m.calories, 0);
+      const prot = appState.loggedMeals.reduce((s, m) => s + m.protein, 0);
+      const carb = appState.loggedMeals.reduce((s, m) => s + m.carbs, 0);
+      const fat = appState.loggedMeals.reduce((s, m) => s + m.fats, 0);
+      const remaining = Math.max(0, appState.calorieTarget - consumed);
+      const circ = 351.86;
+      const pct = Math.min(1, consumed / appState.calorieTarget);
+      document.getElementById('home-calorie-ring').style.strokeDashoffset = circ - (pct * circ);
+      document.getElementById('home-remaining-kcal').textContent = remaining.toLocaleString();
+      document.getElementById('home-consumed-kcal').textContent = `${consumed.toLocaleString()} kcal`;
+      document.getElementById('home-prot-text').textContent = `${prot}/140g`;
+      document.getElementById('home-carb-text').textContent = `${carb}/250g`;
+      document.getElementById('home-fat-text').textContent = `${fat}/75g`;
+      document.getElementById('home-prot-bar').style.width = `${Math.min(100, (prot / 140) * 100)}%`;
+      document.getElementById('home-carb-bar').style.width = `${Math.min(100, (carb / 250) * 100)}%`;
+      document.getElementById('home-fat-bar').style.width = `${Math.min(100, (fat / 75) * 100)}%`;
+
+      const hydroPct = Math.min(100, Math.round((appState.waterMl / appState.waterTargetMl) * 100));
+      const remWater = Math.max(0, appState.waterTargetMl - appState.waterMl);
+      document.getElementById('hydro-wave-fill').style.height = `${hydroPct}%`;
+      document.getElementById('hydro-pct-badge').textContent = `${hydroPct}%`;
+      document.getElementById('hydro-ml-val').textContent = appState.waterMl.toLocaleString();
+      document.getElementById('hydro-ai-nudge').textContent = remWater > 0 ? `AI Nudge: ${Math.ceil(remWater / 250)} glasses (${remWater}ml) left for peak focus` : 'AI Nudge: 100% Daily hydration goal achieved!';
+
+      document.getElementById('home-meal-count').textContent = `${appState.loggedMeals.length} LOGGED`;
+      const listEl = document.getElementById('home-meals-list');
+      if (appState.loggedMeals.length === 0) {
+        listEl.innerHTML = '<div class="p-5 text-center rounded-2xl border border-dashed border-slate-200 dark:border-emerald-500/20 text-xs text-slate-400">No meals logged yet. Tap the center AI Scan orb!</div>';
+      } else {
+        listEl.innerHTML = appState.loggedMeals.map(meal => `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-100 dark:border-emerald-500/10">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-white dark:bg-[#152822] shadow-sm flex items-center justify-center text-lg shrink-0">${escapeHtml(meal.emoji)}</div>
+              <div class="truncate">
+                <h4 class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(meal.name)}</h4>
+                <p class="font-mono text-[10px] text-slate-400 mt-0.5">${escapeHtml(meal.time)} • ${meal.protein}g P • ${meal.carbs}g C • ${meal.fats}g F</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 ml-2">
+              <span class="font-mono text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${meal.calories} kcal</span>
+              <button onclick="deleteLoggedMeal(${meal.id})" aria-label="Delete Meal" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    function logWaterIntake(ml) {
+      appState.waterMl = Math.min(4500, appState.waterMl + ml);
+      refreshEntireUI();
+      triggerToast(`+${ml}ml logged to Smart Hydration!`);
+    }
+
+    function deleteLoggedMeal(id) {
+      appState.loggedMeals = appState.loggedMeals.filter(m => m.id !== id);
+      refreshEntireUI();
+      triggerToast('Meal deleted from timeline');
+    }
+
+    function initCoachIntro() {
+      const box = document.getElementById('coach-messages');
+      box.innerHTML = '';
+      appendCoachBubble('ai', 'Assalam-o-Alaikum! Welcome to **Mera Khana AI** (میرا کھانا اے آئی). I am synced live with your calorie ring and hydration tank. Ask me anything in English or Roman Urdu!');
+    }
+
+    function resetCoachChat() {
+      initCoachIntro();
+      triggerToast('Coach conversation cleared');
+    }
+
+    function appendCoachBubble(sender, text) {
+      const box = document.getElementById('coach-messages');
+      const isAi = sender === 'ai';
+      const formatted = escapeHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      const row = document.createElement('div');
+      row.className = `flex ${isAi ? 'justify-start' : 'justify-end'}`;
+      row.innerHTML = `<div class="max-w-[85%] px-4 py-3 rounded-2xl text-xs leading-relaxed shadow-sm ${
+        isAi
+          ? 'bg-white dark:bg-[#0B1613] text-slate-800 dark:text-slate-100 border border-emerald-500/20 rounded-tl-none'
+          : 'bg-emerald-600 text-white font-semibold rounded-tr-none'
+      }">${formatted}</div>`;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendCoachQuery(query) {
+      appendCoachBubble('user', query);
+      setTimeout(() => generateContextAwareReply(query), 380);
+    }
+
+    function simulateVoicePrompt() {
+      triggerToast('Listening... "Analyze my calories today"');
+      setTimeout(() => sendCoachQuery('Analyze my calories today'), 650);
+    }
+
+    function generateContextAwareReply(rawQuery) {
+      const q = rawQuery.toLowerCase();
+      const consumed = appState.loggedMeals.reduce((s, m) => s + m.calories, 0);
+      const prot = appState.loggedMeals.reduce((s, m) => s + m.protein, 0);
+      const carb = appState.loggedMeals.reduce((s, m) => s + m.carbs, 0);
+      const fat = appState.loggedMeals.reduce((s, m) => s + m.fats, 0);
+      const remKcal = Math.max(0, appState.calorieTarget - consumed);
+      const remWater = Math.max(0, appState.waterTargetMl - appState.waterMl);
+      let answer = '';
+      if (q.includes('water') || q.includes('pani') || q.includes('hydro')) {
+        answer = `💧 **Live Hydration Telemetry:**\nYou have consumed **${appState.waterMl} ml** out of **${appState.waterTargetMl} ml** (${Math.round((appState.waterMl / appState.waterTargetMl) * 100)}%). ${remWater > 0 ? `You need **${remWater} ml** (${Math.ceil(remWater / 250)} glasses) more today to optimize digestion and metabolic burn.` : 'MashAllah! You have completed 100% of your daily water intake.'}`;
+      } else if (q.includes('deficit') || q.includes('weight') || q.includes('fat loss')) {
+        answer = `🔥 **Calorie Deficit Analysis:**\nYour daily target is **${appState.calorieTarget} kcal** and you've logged **${consumed} kcal** across ${appState.loggedMeals.length} meals. ${remKcal > 0 ? `Yes! You are currently in a healthy **${remKcal} kcal** deficit. Keep dinner high-protein and low-oil.` : 'You have matched your daily maintenance budget—stick to green tea or water tonight.'}`;
+      } else if (q.includes('dinner') || q.includes('desi')) {
+        answer = '🍛 **Desi High-Protein Dinner Ideas (Under 450 kcal):**\n1. **Chicken Tikka Breast (180g)** + Mint Raita & Salad — **360 kcal** (44g Protein)\n2. **Grilled Fish Fillet** with Lemon & Black Pepper — **320 kcal** (38g Protein)\n3. **Daal Masoor (1 Bowl)** + 1 Whole Wheat Tandoori Roti — **395 kcal** (19g Protein)';
+      } else if (q.includes('analyze') || q.includes('calories') || q.includes('check')) {
+        answer = `📊 **Today's Live Nutrition Audit:**\n• Consumed: **${consumed} kcal** | Remaining: **${remKcal} kcal**\n• Macros: **${prot}g Protein** • **${carb}g Carbs** • **${fat}g Fats**\n• Hydration: **${appState.waterMl} / ${appState.waterTargetMl} ml**\n\nRecommendation: Aim for **${Math.max(0, 140 - prot)}g** more protein before sleep.`;
+      } else {
+        answer = `Aap ne abhi tak **${consumed} kcal** (${prot}g protein) aur **${appState.waterMl} ml** pani log kiya hai (**${remKcal} kcal** baqi hain). Ask me about your calorie deficit, water needs, or Desi dinner ideas!`;
+      }
+      appendCoachBubble('ai', answer);
+    }
+
+    function renderScanPresetsGrid() {
+      const grid = document.getElementById('scan-presets-grid');
+      grid.innerHTML = mealPresets.map((item, idx) => `
+        <button onclick="selectMealPreset(${idx})" class="p-3 rounded-2xl bg-white dark:bg-[#0B1613] border ${appState.selectedPresetIndex === idx && !appState.customDishOverride ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200/80 dark:border-emerald-500/15'} text-left flex items-center gap-2.5 shadow-sm hover:border-emerald-500/50 active:scale-[0.98] transition">
+          <span class="text-2xl shrink-0">${escapeHtml(item.emoji)}</span>
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(item.name)}</p>
+            <p class="font-mono text-[10px] font-bold text-emerald-600 dark:text-emerald-400">${item.calories} kcal • ${item.protein}g P</p>
+          </div>
+        </button>`).join('');
+    }
+
+    function selectMealPreset(idx) {
+      appState.selectedPresetIndex = idx;
+      appState.customDishOverride = null;
+      renderScanPresetsGrid();
+      updateScannerReadout();
+      triggerToast(`Scanned: ${mealPresets[idx].name}`);
+    }
+
+    function setScanPortion(mult) {
+      appState.portionMultiplier = mult;
+      document.querySelectorAll('.portion-pill').forEach(btn => {
+        if (parseFloat(btn.dataset.portion) === mult) {
+          btn.className = 'portion-pill active py-2 rounded-xl bg-emerald-600 text-white font-mono text-[10px] font-extrabold shadow-sm transition';
+        } else {
+          btn.className = 'portion-pill py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-200/80 dark:border-emerald-500/15 font-mono text-[10px] font-extrabold text-slate-600 dark:text-slate-300 transition';
+        }
+      });
+      updateScannerReadout();
+    }
+
+    function analyzeCustomFoodQuery() {
+      const inp = document.getElementById('custom-food-query');
+      const dish = inp.value.trim();
+      if (!dish) {
+        triggerToast('Type a dish name to analyze');
+        return;
+      }
+      inp.value = '';
+      const hash = dish.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      appState.customDishOverride = {
+        name: dish,
+        calories: 340 + (hash % 410),
+        protein: 16 + (hash % 28),
+        carbs: 32 + (hash % 48),
+        fats: 10 + (hash % 22),
+        emoji: '🍲'
+      };
+      renderScanPresetsGrid();
+      updateScannerReadout();
+      triggerToast(`AI Analyzed: ${dish}`);
+    }
+
+    function handleCustomPhotoScan(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const title = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ') || 'Captured Plate';
+      document.getElementById('custom-food-query').value = title;
+      analyzeCustomFoodQuery();
+    }
+
+    function getActiveScannedObject() {
+      const base = appState.customDishOverride || mealPresets[appState.selectedPresetIndex];
+      const m = appState.portionMultiplier;
+      return {
+        name: base.name,
+        calories: Math.round(base.calories * m),
+        protein: Math.round(base.protein * m),
+        carbs: Math.round(base.carbs * m),
+        fats: Math.round(base.fats * m),
+        emoji: base.emoji,
+        portionText: `${m.toFixed(1)}x Portion Size`
+      };
+    }
+
+    function updateScannerReadout() {
+      const obj = getActiveScannedObject();
+      document.getElementById('scan-reticle-emoji').textContent = obj.emoji;
+      document.getElementById('scan-reticle-title').textContent = obj.name;
+      document.getElementById('scan-reticle-sub').textContent = `${obj.calories} kcal • ${obj.protein}g P • ${obj.carbs}g C • ${obj.fats}g F`;
+      document.getElementById('scan-card-title').textContent = obj.name;
+      document.getElementById('scan-card-portion').textContent = obj.portionText;
+      document.getElementById('scan-card-kcal').textContent = obj.calories;
+      document.getElementById('scan-card-prot').textContent = `${obj.protein}g`;
+      document.getElementById('scan-card-carb').textContent = `${obj.carbs}g`;
+      document.getElementById('scan-card-fat').textContent = `${obj.fats}g`;
+    }
+
+    function saveScannedMealToDailyLog() {
+      const obj = getActiveScannedObject();
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      appState.loggedMeals.unshift({ id: Date.now(), name: obj.name, time: now, calories: obj.calories, protein: obj.protein, carbs: obj.carbs, fats: obj.fats, emoji: obj.emoji });
+      refreshEntireUI();
+      switchTab('home');
+      triggerToast(`Saved ${obj.name} (+${obj.calories} kcal)!`);
+    }
+
+    function renderAffiliateStudio() {
+      document.getElementById('aff-rate-badge').textContent = `${formatCurrency(appState.commissionRatePkr)} / Referral`;
+      document.getElementById('aff-total-earnings').textContent = formatCurrency(appState.availableCommissionPkr);
+      document.getElementById('aff-ref-count').textContent = appState.referrals.length;
+      document.getElementById('aff-lifetime-earned').textContent = formatCurrency(appState.lifetimeCommissionPkr);
+      document.getElementById('sim-ref-btn-text').textContent = `Simulate New Referral (+${formatCurrency(appState.commissionRatePkr)})`;
+      document.getElementById('affiliate-network-list').innerHTML = appState.referrals.map(ref => `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-100 dark:border-emerald-500/10">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-display text-xs font-extrabold flex items-center justify-center">${escapeHtml(ref.name.charAt(0))}</div>
+            <div><p class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(ref.name)}</p><p class="font-mono text-[10px] text-slate-400">${escapeHtml(ref.date)} • <span class="text-emerald-600 dark:text-emerald-400">${escapeHtml(ref.status)}</span></p></div>
+          </div>
+          <span class="font-mono text-xs font-extrabold text-emerald-600 dark:text-emerald-400">+${formatCurrency(ref.earnedPkr)}</span>
+        </div>`).join('');
+    }
+
+    function simulateNewReferral() {
+      const randomName = demoNames[appState.referrals.length % demoNames.length];
+      appState.referrals.unshift({ name: randomName, date: 'Just now', status: 'Verified', earnedPkr: 20 });
+      appState.availableCommissionPkr += 20;
+      appState.lifetimeCommissionPkr += 20;
+      refreshEntireUI();
+      triggerToast(`New referral ${randomName}! +${formatCurrency(20)} earned`);
+    }
+
+    function copyPartnerLink() {
+      const temp = document.createElement('input');
+      temp.value = 'https://merakhana.ai/invite/MK-AI-786';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      triggerToast('Partner link & code MK-AI-786 copied!');
+    }
+
+    function openTransferCommissionModal() {
+      if (appState.availableCommissionPkr <= 0) {
+        triggerToast('No affiliate commission available to transfer');
+        return;
+      }
+      document.getElementById('modal-comm-amount').textContent = formatCurrency(appState.availableCommissionPkr);
+      openModal('modal-transfer-commission');
+    }
+
+    function confirmTransferCommission() {
+      const amt = appState.availableCommissionPkr;
+      if (amt <= 0) return;
+      appState.walletBalancePkr += amt;
+      appState.availableCommissionPkr = 0;
+      appState.ledger.unshift({ id: Date.now(), title: 'Affiliate Commission Transfer', date: 'Just now', amountPkr: amt, direction: 'in' });
+      closeModal('modal-transfer-commission');
+      refreshEntireUI();
+      triggerToast(`Transferred ${formatCurrency(amt)} to Vault Wallet!`);
+    }
+
+    function setPlanCycle(cycle) {
+      appState.billingCycle = cycle;
+      const m = document.getElementById('cycle-monthly');
+      const y = document.getElementById('cycle-yearly');
+      if (cycle === 'monthly') {
+        m.className = 'px-2.5 py-1 rounded-full bg-emerald-600 text-white transition';
+        y.className = 'px-2.5 py-1 rounded-full text-slate-500 dark:text-slate-400 transition';
+      } else {
+        y.className = 'px-2.5 py-1 rounded-full bg-emerald-600 text-white transition';
+        m.className = 'px-2.5 py-1 rounded-full text-slate-500 dark:text-slate-400 transition';
+      }
+      renderWalletAndPlans();
+    }
+
+    function renderWalletAndPlans() {
+      const altCurr = appState.currency === 'PKR' ? 'USD' : 'PKR';
+      document.getElementById('wallet-main-balance').textContent = formatCurrency(appState.walletBalancePkr);
+      document.getElementById('wallet-converted-sub').textContent = `≈ ${formatCurrency(appState.walletBalancePkr, altCurr)} ${altCurr} • Rate: 1 USD = ${appState.usdRate} PKR`;
+      const mult = appState.billingCycle === 'yearly' ? 12 * 0.8 : 1;
+      const pLabel = appState.billingCycle === 'yearly' ? '/ year' : '/ month';
+      const proPrice = Math.round(499 * mult);
+      const ultraPrice = Math.round(999 * mult);
+      document.getElementById('tier-price-free').textContent = formatCurrency(0);
+      document.getElementById('tier-price-pro').textContent = formatCurrency(proPrice);
+      document.getElementById('tier-period-pro').textContent = pLabel;
+      document.getElementById('tier-price-ultra').textContent = formatCurrency(ultraPrice);
+      document.getElementById('tier-period-ultra').textContent = pLabel;
+
+      ['FREE', 'PRO', 'ULTRA'].forEach(code => {
+        const btn = document.getElementById(`tier-btn-${code}`);
+        if (!btn) return;
+        if (appState.activeTier === code) {
+          btn.textContent = '✓ Current Active Plan';
+          btn.className = 'mt-3 w-full py-2.5 rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold cursor-default';
+        } else if (code === 'PRO') {
+          btn.textContent = `Subscribe Pro (${formatCurrency(proPrice)})`;
+          btn.className = 'mt-3 w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md shadow-emerald-600/20 active:scale-95 transition';
+        } else if (code === 'ULTRA') {
+          btn.textContent = `Subscribe VIP (${formatCurrency(ultraPrice)})`;
+          btn.className = 'mt-3 w-full py-3 rounded-2xl bg-slate-900 dark:bg-emerald-500/20 dark:text-emerald-300 text-white text-xs font-extrabold hover:opacity-90 active:scale-95 transition';
+        } else {
+          btn.textContent = 'Switch to Starter Free';
+          btn.className = 'mt-3 w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-extrabold';
+        }
+      });
+
+      const ledgerEl = document.getElementById('wallet-ledger-list');
+      ledgerEl.innerHTML = appState.ledger.map(item => `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1E1A] border border-slate-100 dark:border-emerald-500/10">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl ${item.direction === 'in' ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-500'} flex items-center justify-center shrink-0"><i data-lucide="${item.direction === 'in' ? 'arrow-down-left' : 'arrow-up-right'}" class="w-4 h-4"></i></div>
+            <div><p class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.title)}</p><p class="font-mono text-[10px] text-slate-400">${escapeHtml(item.date)}</p></div>
+          </div>
+          <span class="font-mono text-xs font-extrabold ${item.direction === 'in' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${item.direction === 'in' ? '+' : '-'}${formatCurrency(item.amountPkr)}</span>
+        </div>`).join('');
+    }
+
+    function selectStarterFree() {
+      appState.activeTier = 'FREE';
+      refreshEntireUI();
+      triggerToast('Switched to Starter Free Plan');
+    }
+
+    function openSubscriptionCheckout(title, code, baseMonthlyPkr) {
+      if (appState.activeTier === code) return;
+      const mult = appState.billingCycle === 'yearly' ? 12 * 0.8 : 1;
+      const finalPkr = Math.round(baseMonthlyPkr * mult);
+      appState.checkoutDraft = { title, code, pricePkr: finalPkr };
+      document.getElementById('sub-modal-title').textContent = `${title} (${appState.billingCycle})`;
+      document.getElementById('sub-modal-amount').textContent = formatCurrency(finalPkr);
+      openModal('modal-sub-checkout');
+    }
+
+    function confirmSubscriptionPurchase() {
+      const { title, code, pricePkr } = appState.checkoutDraft;
+      const method = document.getElementById('sub-payment-method').value;
+      if (method === 'App Wallet Balance' && appState.walletBalancePkr < pricePkr) {
+        triggerToast('Insufficient Vault Balance! Top up or use JazzCash/EasyPaisa.');
+        return;
+      }
+      if (method === 'App Wallet Balance') appState.walletBalancePkr -= pricePkr;
+      appState.activeTier = code;
+      appState.ledger.unshift({ id: Date.now(), title: `${title} (${method})`, date: 'Just now', amountPkr: pricePkr, direction: 'out' });
+      closeModal('modal-sub-checkout');
+      refreshEntireUI();
+      triggerToast(`${title} Activated!`);
+    }
+
+    function processAddFunds() {
+      const amt = parseInt(document.getElementById('deposit-pkr-input').value, 10);
+      const method = document.getElementById('deposit-method-select').value;
+      if (isNaN(amt) || amt < 100) {
+        triggerToast('Minimum deposit is Rs. 100');
+        return;
+      }
+      appState.walletBalancePkr += amt;
+      appState.ledger.unshift({ id: Date.now(), title: `${method} Deposit`, date: 'Just now', amountPkr: amt, direction: 'in' });
+      closeModal('modal-add-funds');
+      refreshEntireUI();
+      triggerToast(`${formatCurrency(amt)} deposited via ${method}!`);
+    }
+
+    function openWithdrawDrawer() {
+      document.getElementById('withdraw-max-text').textContent = formatCurrency(appState.walletBalancePkr);
+      openModal('modal-withdraw');
+    }
+
+    function processWithdraw() {
+      const gateway = document.getElementById('withdraw-gateway').value;
+      const acc = document.getElementById('withdraw-acc-number').value.trim();
+      const amt = parseInt(document.getElementById('withdraw-pkr-input').value, 10);
+      if (!acc) {
+        triggerToast('Please enter your account or mobile number');
+        return;
+      }
+      if (isNaN(amt) || amt < 100) {
+        triggerToast('Minimum withdrawal amount is Rs. 100');
+        return;
+      }
+      if (amt > appState.walletBalancePkr) {
+        triggerToast('Insufficient Vault Balance');
+        return;
+      }
+      appState.walletBalancePkr -= amt;
+      appState.ledger.unshift({ id: Date.now(), title: `Withdraw to ${gateway} (${acc})`, date: 'Just now', amountPkr: amt, direction: 'out' });
+      document.getElementById('withdraw-pkr-input').value = '';
+      closeModal('modal-withdraw');
+      refreshEntireUI();
+      triggerToast(`Withdrew ${formatCurrency(amt)} to ${gateway}!`);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    let toastTimer;
+    function triggerToast(message) {
+      const toast = document.getElementById('luxury-toast');
+      document.getElementById('luxury-toast-text').textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+        toast.classList.remove('opacity-100');
+      }, 2600);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderScanPresetsGrid();
+      refreshEntireUI();
+      initCoachIntro();
+    });
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    document.getElementById('coach-chat-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('coach-text-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      sendCoachQuery(val);
+    });
+  </script>
+</body>
+</html>

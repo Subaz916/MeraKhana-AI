@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Profile</div><div class="topbar-sub">Your account information</div></div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="profilePlanCard" style="margin-bottom:22px;"></div>
+        <div class="grid-2-equal">
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Personal details</h2>
+                <p class="card-sub">Update your name. Email is managed by your account.</p>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:22px;">
+              <div class="avatar avatar-lg" data-user-initials>U</div>
+              <div>
+                <div style="font-weight:800; font-size:1.1rem;" data-user-name>User</div>
+                <div class="muted small" data-user-email>user@example.com</div>
+              </div>
+            </div>
+            <form id="profileForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="profileName">Full name</label>
+                <input class="form-input" id="profileName" type="text" placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profileEmail">Email address</label>
+                <input class="form-input" id="profileEmail" type="email" disabled>
+                <p class="form-hint">Email changes are not handled in this demo.</p>
+              </div>
+              <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save changes</button>
+            </form>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Account summary</h2>
+                <p class="card-sub">A quick look at your MeraKhana AI usage.</p>
+              </div>
+            </div>
+            <div class="nutrient-list">
+              <div class="nutrient-row"><span class="name">Account type</span><span class="value" id="accountType">—</span></div>
+              <div class="nutrient-row"><span class="name">Member since</span><span class="value" id="memberSince">—</span></div>
+              <div class="nutrient-row"><span class="name">Saved scans</span><span class="value" id="scanCount">—</span></div>
+              <div class="nutrient-row"><span class="name">Diary entries</span><span class="value" id="diaryCount">—</span></div>
+            </div>
+            <div class="notice notice-info" style="margin-top:20px;">
+              <span class="notice-icon" aria-hidden="true">ℹ️</span>
+              <div>MeraKhana AI stores your food records in your account. When Supabase is configured, your data is protected by Row Level Security so only you can access it.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="profileTransactions" style="margin-top:22px;"></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/profile.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>
+
+
+
+
+
+

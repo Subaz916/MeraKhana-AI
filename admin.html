@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <main class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Admin panel</div><div class="topbar-sub">Users, revenue, affiliates and system overview.</div></div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" id="adminRefreshBtn">Refresh</button>
+        </div>
+      </header>
+      <div class="page-content">
+        <div id="adminGuard" class="notice notice-warn" style="display:none;margin-bottom:16px;"></div>
+        <div id="adminLogin" class="card card-pad" style="margin-bottom:20px;"></div>
+
+        <div id="adminContent" hidden>
+        <div class="stats-grid" id="adminStats">
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Total users</span><span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div><div class="stat-value" id="statUsers">0</div><div class="stat-note">Registered accounts</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Active users</span><span class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg></span></div><div class="stat-value" id="statActive">0</div><div class="stat-note">Accounts on this device/data</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Payments collected</span><span class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div><div class="stat-value" id="statRevenue">Rs 0</div><div class="stat-note">Verified payments (PKR)</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Total affiliates</span><span class="stat-icon green-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span></div><div class="stat-value" id="statAffiliates">0</div><div class="stat-note">Referral partners</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Affiliate clicks</span><span class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></div><div class="stat-value" id="statClicks">0</div><div class="stat-note">Referral link clicks</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Conversions</span><span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span></div><div class="stat-value" id="statConversions">0</div><div class="stat-note">Paid referred orders</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Commission owed</span><span class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg></span></div><div class="stat-value" id="statCommission">Rs 0</div><div class="stat-note">Affiliate commission (verified)</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Verified payments</span><span class="stat-icon green-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span></div><div class="stat-value" id="statVerified">0</div><div class="stat-note">Successful screenshot verifications</div></div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:20px;">
+          <div class="card-header">
+            <div><h2 class="card-title">Users</h2><p class="card-sub">Local users on this device. Terminate removes local account data.</p></div>
+            <span class="tx-count" id="usersCount">0</span>
+          </div>
+          <div class="tx-wrap"><table class="tx-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Action</th></tr></thead><tbody id="usersTableBody"><tr><td colspan="5" class="tx-empty">Loading...</td></tr></tbody></table></div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:20px;">
+          <div class="card-header">
+            <div><h2 class="card-title">Payments collected</h2><p class="card-sub">Plan orders and screenshot verification results.</p></div>
+            <span class="tx-count" id="paymentsCount">0</span>
+          </div>
+          <div class="tx-wrap"><table class="tx-table"><thead><tr><th>Date / Order</th><th>User</th><th>Plan</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody id="paymentsTableBody"><tr><td colspan="6" class="tx-empty">Loading...</td></tr></tbody></table></div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:20px;">
+          <div class="card-header">
+            <div><h2 class="card-title">Affiliates</h2><p class="card-sub">Referral codes, clicks and earned commission.</p></div>
+            <span class="tx-count" id="affiliatesCount">0</span>
+          </div>
+          <div class="tx-wrap"><table class="tx-table"><thead><tr><th>Affiliate</th><th>Code</th><th>Clicks</th><th>Conversions</th><th>Earned</th><th>Joined</th></tr></thead><tbody id="affiliatesTableBody"><tr><td colspan="6" class="tx-empty">Loading...</td></tr></tbody></table></div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:20px;">
+          <div class="card-header">
+            <div><h2 class="card-title">Wallet deposits</h2><p class="card-sub">Local deposit requests. Credit or reject after checking payment.</p></div>
+            <span class="tx-count" id="depositsCount">0</span>
+          </div>
+          <div class="tx-wrap"><table class="tx-table"><thead><tr><th>Date / Order</th><th>User</th><th>Amount</th><th>Method</th><th>Status</th><th>Action</th></tr></thead><tbody id="depositsTableBody"><tr><td colspan="6" class="tx-empty">Loading...</td></tr></tbody></table></div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:20px;">
+          <div class="card-header">
+            <div><h2 class="card-title">Groq API settings</h2><p class="card-sub">Change the server-side Groq key/model without editing source files.</p></div>
+          </div>
+          <div class="admin-settings-grid">
+            <div><label class="field-label" for="adminGroqKey" style="margin-bottom:6px;">Groq API key</label><input class="form-input" id="adminGroqKey" type="password" autocomplete="off" placeholder="Leave blank to keep current key"></div>
+            <div><label class="field-label" for="adminGroqModel" style="margin-bottom:6px;">Groq model</label><input class="form-input" id="adminGroqModel" type="text" autocomplete="off"></div>
+            <button class="btn btn-primary" id="adminGroqSaveBtn" type="button">Save Groq settings</button>
+          </div>
+          <p class="muted small" id="adminGroqStatus"></p>
+        </div>
+
+        <p class="muted" style="margin-top:16px;font-size:0.82rem;">Local admin reads this browser's user, order, wallet, deposit, and affiliate data. Admin login and Groq settings run through local server APIs.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/referral-capture.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>

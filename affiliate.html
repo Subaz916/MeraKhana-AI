@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affiliate - MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body affiliate-page">
+  <div class="app-shell">
+    <main class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Affiliate program</div><div class="topbar-sub">Share your referral link and earn commission on paid plans.</div></div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="card card-pad" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Your referral link</h2>
+              <p class="card-sub">Connected to your account: <strong id="affAccountEmail">—</strong></p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm aff-wallet-btn" href="wallet.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1"/><path d="M16 12h6v4h-6a2 2 0 1 1 0-4Z"/></svg>Open wallet</a>
+              <button class="btn btn-primary btn-sm" id="copyRefBtn" type="button">Copy link</button>
+            </div>
+          </div>
+          <div id="affError" class="notice notice-warn" style="display:none;margin-bottom:14px;"></div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="refCode">Referral code</label>
+            <input class="form-input" id="refCode" type="text" readonly placeholder="Generating...">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="refLink">Referral link</label>
+            <input class="form-input" id="refLink" type="text" readonly placeholder="Generating...">
+          </div>
+          <p class="muted" style="margin-top:12px;font-size:0.82rem;">Share this link. When someone signs up and pays, commission is recorded for this account.</p>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Clicks</span><span class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span></div><div class="stat-value" id="affClicks">0</div><div class="stat-note">Link visits</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Conversions</span><span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span></div><div class="stat-value" id="affConversions">0</div><div class="stat-note">Paid referrals</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Commission earned</span><span class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div><div class="stat-value" id="affEarned">Rs 0</div><div class="stat-note">Verified commission</div></div>
+          <div class="stat-card"><div class="stat-meta"><span class="stat-label">Conversion rate</span><span class="stat-icon green-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></span></div><div class="stat-value" id="affRate">0%</div><div class="stat-note">Conversions / clicks</div></div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-header">
+            <div><h2 class="card-title">Referral conversions</h2><p class="card-sub">Orders attributed to your referral code.</p></div>
+            <span class="tx-count" id="affConvCount">0</span>
+          </div>
+          <div class="tx-wrap"><table class="tx-table"><thead><tr><th>Date</th><th>Plan</th><th>Order amount</th><th>Commission</th><th>Status</th></tr></thead><tbody id="affConvBody"><tr><td colspan="5" class="tx-empty">No conversions yet.</td></tr></tbody></table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/affiliate-page.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/referral-capture.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>

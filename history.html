@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Scan History</div><div class="topbar-sub">Your previously scanned foods</div></div>
+        </div>
+        <div class="topbar-right">
+          <a class="btn btn-primary" href="scanner.html?autocamera=1">Scan food</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="card card-pad">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">All scans</h2>
+              <p class="card-sub">Search and review your past food scans.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                <span>Export CSV</span>
+                <span class="mk-export-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg></span>
+              </button>
+              <div style="font-size:0.84rem; color:var(--text-muted);" id="historyCount">0 scans</div>
+            </div>
+          </div>
+
+          <div class="filters-bar">
+            <div class="filter-group filter-grow">
+              <label for="historySearch">Search</label>
+              <input class="form-input" id="historySearch" type="search" placeholder="Search by food name...">
+            </div>
+            <div class="filter-group">
+              <label for="historyDate">Date</label>
+              <input class="form-input" id="historyDate" type="date">
+            </div>
+            <div class="filter-group">
+              <label for="historySort">Sort</label>
+              <select class="form-select" id="historySort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="calories_desc">Calories (high to low)</option>
+                <option value="calories_asc">Calories (low to high)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>&nbsp;</label>
+              <button class="btn btn-outline" id="clearFiltersBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Food</th>
+                  <th>Date</th>
+                  <th>Serving</th>
+                  <th>Calories</th>
+                  <th>Source</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr><td colspan="6" style="padding:28px; text-align:center; color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/history-page.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>
+
+
+
+
+
+

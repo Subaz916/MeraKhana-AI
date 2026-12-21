@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Builder - MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body recipe-page">
+  <div class="app-shell recipe-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Recipe Builder</div><div class="topbar-sub">Build custom meals, save profiles, add to diary</div></div>
+        </div>
+        <div class="topbar-right">
+          <a class="btn btn-outline" href="diary.html">Open diary</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="grid-2-equal recipe-layout">
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Build a recipe</h2>
+                <p class="card-sub">Add ingredients by grams or ml. Nutrition is estimated from ingredient lookups.</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="recipeName">Recipe name</label>
+                <input class="form-input" id="recipeName" type="text" placeholder="e.g., Chicken Daal Bowl">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="recipeServings">Servings</label>
+                <input class="form-input" id="recipeServings" type="number" min="1" max="50" value="1">
+              </div>
+            </div>
+            <div class="recipe-ingredients-head">
+              <span>Ingredient</span><span>Amount</span><span>Unit</span><span></span>
+            </div>
+            <div id="recipeIngredients" class="recipe-ingredients"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+              <button type="button" class="btn btn-outline btn-sm" id="addIngredientBtn">+ Add ingredient</button>
+              <button type="button" class="btn btn-primary btn-sm" id="calcRecipeBtn">Calculate nutrition</button>
+            </div>
+            <div id="recipeCalcStatus" class="muted small" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recipe nutrition</h2>
+                <p class="card-sub">Per serving estimate. Save to reuse later.</p>
+              </div>
+            </div>
+            <div class="summary-totals recipe-totals">
+              <div class="summary-total"><div class="label">Calories</div><div class="value" id="recipeCalories">0 <span>kcal</span></div></div>
+              <div class="summary-total"><div class="label">Protein</div><div class="value" id="recipeProtein">0 <span>g</span></div></div>
+              <div class="summary-total"><div class="label">Carbs</div><div class="value" id="recipeCarbs">0 <span>g</span></div></div>
+              <div class="summary-total"><div class="label">Fat</div><div class="value" id="recipeFat">0 <span>g</span></div></div>
+              <div class="summary-total"><div class="label">Fiber</div><div class="value" id="recipeFiber">0 <span>g</span></div></div>
+              <div class="summary-total"><div class="label">Sugar</div><div class="value" id="recipeSugar">0 <span>g</span></div></div>
+              <div class="summary-total"><div class="label">Sodium</div><div class="value" id="recipeSodium">0 <span>mg</span></div></div>
+              <div class="summary-total"><div class="label">Potassium</div><div class="value" id="recipePotassium">0 <span>mg</span></div></div>
+            </div>
+            <div id="recipeInsights" class="scan-insights" style="margin-top:14px;"></div>
+            <div class="divider"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="recipeMeal">Add to meal</label><select class="form-select" id="recipeMeal"><option value="breakfast">Breakfast</option><option value="lunch" selected>Lunch</option><option value="dinner">Dinner</option><option value="snack">Snack</option></select></div>
+              <div class="form-group"><label class="form-label" for="recipeDate">Date</label><input class="form-input" id="recipeDate" type="date"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="recipeAddServings">Servings to add</label><input class="form-input" id="recipeAddServings" type="number" min="0.25" step="0.25" value="1"></div>
+              <div class="form-group" style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-primary btn-block" id="saveRecipeBtn">Save recipe</button></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-block" id="addRecipeToDiaryBtn">Add this recipe to diary</button>
+            <p class="small muted" style="margin-top:10px;">Estimates only. Ingredient matches depend on nutrition lookup. Not medical advice.</p>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="margin-top:20px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Saved recipes</h2>
+              <p class="card-sub">Reusable custom meals for quick diary logging.</p>
+            </div>
+          </div>
+          <div id="savedRecipesList" class="recipe-saved-list"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/recipe-builder.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>

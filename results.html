@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Results — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Food Results</div><div class="topbar-sub">Review, adjust, and save your meal</div></div>
+        </div>
+        <div class="topbar-right">
+          <a class="btn btn-outline" href="scanner.html?autocamera=1">Scan another</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="noResult" class="card card-pad" style="display:none;">
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+            <h3>No scan result to show</h3>
+            <p>Scan a food photo first, or open a saved scan from your history.</p>
+            <a class="btn btn-primary" href="scanner.html?autocamera=1">Scan food</a>
+          </div>
+        </div>
+
+        <div id="resultWrap" style="display:none;">
+          <div class="notice notice-warning disclaimer-banner">
+            <span class="notice-icon" aria-hidden="true">⚠️</span>
+            <div><strong>Estimate only.</strong> Photo-based identification and nutrition values are estimates. Confirm the food name and serving size before saving.</div>
+          </div>
+
+          <div class="results-layout">
+            <div class="card result-photo-card">
+              <div id="photoContainer"></div>
+              <div class="result-meta-row">
+                <span id="confidenceBadge" class="confidence-pill muted">Confidence: —</span>
+                <span id="categoryBadge" class="badge badge-muted">Food</span>
+                <span id="multiBadge" class="badge badge-warning" style="display:none;">Multiple items detected</span>
+              </div>
+              <div id="notesBox" class="notice notice-info" style="margin-top:16px; display:none;">
+                <span class="notice-icon" aria-hidden="true">ℹ️</span>
+                <div id="notesText"></div>
+              </div>
+            </div>
+
+            <div class="card result-summary">
+              <p class="eyebrow">Identified food</p>
+              <h1 class="result-food-name" id="foodName">—</h1>
+              <p class="result-food-sub" id="foodSub">—</p>
+
+              <div class="result-kcal-hero">
+                <div class="result-kcal-num" id="caloriesValue">0</div>
+                <div class="result-kcal-unit">kcal</div>
+                <div class="result-kcal-label" id="servingLabel">Estimated serving</div>
+              </div>
+
+              <div class="macro-cards">
+                <div class="macro-card protein"><div class="val" id="proteinValue">0<span>g</span></div><div class="lbl">Protein</div></div>
+                <div class="macro-card carbs"><div class="val" id="carbsValue">0<span>g</span></div><div class="lbl">Carbs</div></div>
+                <div class="macro-card fat"><div class="val" id="fatValue">0<span>g</span></div><div class="lbl">Fat</div></div>
+                <div class="macro-card fiber"><div class="val" id="fiberValue">0<span>g</span></div><div class="lbl">Fiber</div></div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; align-items:center; margin: 6px 0 8px;">
+                <div>
+                  <div class="macro-bar" id="resultMacroBar" style="margin-bottom:8px;">
+                    <span style="width:25%;background:var(--protein)"></span>
+                    <span style="width:45%;background:var(--carbs)"></span>
+                    <span style="width:20%;background:var(--fat)"></span>
+                    <span style="width:10%;background:var(--fiber)"></span>
+                  </div>
+                  <div class="macro-legend">
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--protein);"></span>Protein</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--carbs);"></span>Carbs</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--fat);"></span>Fat</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--fiber);"></span>Fiber</span>
+                  </div>
+                </div>
+                <div style="height:170px; position:relative;">
+                  <canvas id="macroChart" aria-label="Macro breakdown chart" role="img"></canvas>
+                </div>
+              </div>
+
+              <div class="result-actions">
+                <button class="btn btn-primary" id="saveDiaryBtn">Save to Food Diary</button>
+                <button class="btn btn-outline" id="editToggleBtn">Edit portion / name</button>
+                <a class="btn btn-ghost" href="scanner.html?autocamera=1">Scan another food</a>
+              </div>
+
+              <div class="edit-form" id="editForm">
+                <h3 style="font-size:1rem; font-weight:800; margin-bottom:14px;">Adjust details</h3>
+                <div class="form-group">
+                  <label class="form-label" for="editName">Food name</label>
+                  <input class="form-input" id="editName" type="text" placeholder="Food name">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="editGrams">Serving size</label>
+                    <div style="display:flex; gap:8px;">
+                      <input class="form-input" id="editGrams" type="number" min="1" max="5000" value="150">
+                      <select class="form-select" id="editUnit" style="max-width:96px;">
+                        <option value="g">g</option>
+                        <option value="ml">ml</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="editMeal">Meal category</label>
+                    <select class="form-select" id="editMeal">
+                      <option value="breakfast">Breakfast</option>
+                      <option value="lunch">Lunch</option>
+                      <option value="dinner">Dinner</option>
+                      <option value="snack" selected>Snack</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button class="btn btn-primary btn-sm" id="recalcBtn">Recalculate nutrition</button>
+                  <button class="btn btn-ghost btn-sm" id="cancelEditBtn">Cancel</button>
+                </div>
+                <p class="form-hint">Recalculation uses the USDA lookup based on the food name and serving size you confirm.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="card card-pad">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Nutrition details</h2>
+                  <p class="card-sub">Estimated values for the selected serving.</p>
+                </div>
+              </div>
+              <div class="nutrient-list" id="nutrientList"></div>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Ingredients & source</h2>
+                  <p class="card-sub">What the AI detected and where nutrition came from.</p>
+                </div>
+              </div>
+              <div style="margin-bottom:18px;">
+                <div class="form-label" style="margin-bottom:10px;">Detected ingredients</div>
+                <div class="ingredient-list" id="ingredientList"></div>
+              </div>
+              <div class="divider"></div>
+              <div>
+                <div class="form-label" style="margin-bottom:10px;">Nutrition source</div>
+                <div class="source-box" id="sourceBox">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="saveModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="saveModalTitle">Save to Food Diary</h2>
+          <p class="muted small" style="margin-top:4px;">Choose a meal category and confirm.</p>
+        </div>
+        <button class="modal-close" data-close-modal="saveModal" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="saveMealCategory">Meal category</label>
+        <select class="form-select" id="saveMealCategory">
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner">Dinner</option>
+          <option value="snack" selected>Snack</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="saveDate">Date</label>
+        <input class="form-input" id="saveDate" type="date">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="saveNotes">Notes <span class="optional">(optional)</span></label>
+        <textarea class="form-textarea" id="saveNotes" rows="2" placeholder="Any notes about this meal"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close-modal="saveModal">Cancel</button>
+        <button class="btn btn-primary" id="confirmSaveBtn">Save meal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/results.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Food - MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Scan Food</div><div class="topbar-sub">Take a photo or upload an image to identify food</div></div>
+        </div>
+        <div class="topbar-right">
+          <a class="btn btn-outline" href="history.html">View history</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="scanner-layout">
+          <div class="card scan-panel">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Food photo</h2>
+                <p class="card-sub">Food images only. We'll reject non-food photos.</p>
+              </div>
+              <span class="badge"><span class="dot" style="background:#3ecf87;"></span>Food-only AI</span>
+            </div>
+
+            <div class="upload-zone" id="uploadZone" tabindex="0" aria-label="Upload food image drop zone">
+              <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/jpg" aria-label="Choose food image">
+              <input type="file" id="nativeCameraInput" accept="image/*" capture="environment" aria-label="Take food photo with camera" style="display:none;">
+              <div class="upload-prompt">
+                <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+                <h3>Drop a food photo here</h3>
+                <p>Use camera (live) or upload from your device.</p>
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" id="cameraBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <span>Open camera</span>
+                  </button>
+                  <button type="button" class="btn btn-outline" id="chooseImageBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Upload image</span>
+                  </button>
+                </div>
+                <p class="upload-formats">JPG, PNG, or WEBP - Max 10 MB (auto-compressed before analysis)</p>
+              </div>
+              <div class="preview-wrap">
+                <img id="previewImage" class="preview-image" alt="Selected food preview">
+                <div class="preview-meta">
+                  <div>
+                    <div class="preview-filename" id="fileName"></div>
+                    <div class="small muted" id="fileSize"></div>
+                  </div>
+                  <div class="preview-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="removeImageBtn">Remove image</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="scanError" class="notice notice-error scan-error" role="alert">
+              <span class="notice-icon" aria-hidden="true">!</span>
+              <div id="scanErrorText"></div>
+            </div>
+
+            <div class="analysis-state" id="analysisState" aria-live="polite">
+              <div class="analysis-inner">
+                <span class="spinner spinner-lg" aria-hidden="true"></span>
+                <div class="analysis-text">
+                  <h4>Analyzing your food photo</h4>
+                  <p>This can take a few seconds. Please keep this page open.</p>
+                </div>
+              </div>
+              <div class="analysis-steps">
+                <div class="analysis-step" id="stepDetect"><span class="step-dot"></span><span>Identifying food and estimating portion</span></div>
+                <div class="analysis-step" id="stepNutrition"><span class="step-dot"></span><span>Looking up nutrition data</span></div>
+                <div class="analysis-step" id="stepSave"><span class="step-dot"></span><span>Preparing your results</span></div>
+              </div>
+            </div>
+
+            <div class="scan-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="analyzeBtn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <span>Analyze Food</span>
+              </button>
+              <a class="btn btn-outline btn-lg" href="diary.html">Go to diary</a>
+            </div>
+            <div class="scan-result-card" id="scanResultCard">
+              <div class="scan-result-head">
+                <div>
+                  <div class="scan-result-name" id="scanResultName">Detected food</div>
+                  <div class="scan-result-meta" id="scanResultMeta"></div>
+                </div>
+                <span class="badge" id="scanResultBadge">Detected</span>
+              </div>
+              <div class="scan-nutrients">
+                <div class="scan-nutrient"><div class="v" id="scanCalories">0</div><div class="l">Calories</div></div>
+                <div class="scan-nutrient"><div class="v" id="scanProtein">0 g</div><div class="l">Protein</div></div>
+                <div class="scan-nutrient"><div class="v" id="scanCarbs">0 g</div><div class="l">Carbs</div></div>
+                <div class="scan-nutrient"><div class="v" id="scanFat">0 g</div><div class="l">Fat</div></div>
+                <div class="scan-nutrient"><div class="v" id="scanFiber">0 g</div><div class="l">Fiber</div></div>
+                <div class="scan-nutrient"><div class="v" id="scanSugar">0 g</div><div class="l">Sugar</div></div>
+                <div class="scan-nutrient"><div class="v" id="scanSodium">0 mg</div><div class="l">Sodium</div></div>
+                <div class="scan-nutrient"><div class="v" id="scanPotassium">0 mg</div><div class="l">Potassium</div></div>
+              </div>
+              <div class="small muted" id="scanResultExtra"></div>
+              <div class="scan-insights" id="scanInsights" aria-live="polite"></div>
+              <div class="form-row" style="margin-top:14px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="scanSaveMeal">Save to meal</label>
+                  <select class="form-select" id="scanSaveMeal">
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snack" selected>Snack</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="scanSaveDate">Date</label>
+                  <input class="form-input" id="scanSaveDate" type="date">
+                </div>
+              </div>
+              <div class="scan-result-actions">
+                <button type="button" class="btn btn-primary" id="saveScanToDiaryBtn">Save to diary</button>
+                <button type="button" class="btn btn-outline" id="openFullResultBtn">Open full results</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card scan-tips">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Tips for better results</h2>
+                <p class="card-sub">A clear photo helps the AI estimate more accurately.</p>
+              </div>
+            </div>
+            <div class="tip-list">
+              <div class="tip-item">
+                <div class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                <div><h4>Center the food</h4><p>Keep the full meal in frame. Avoid cutting off parts of the plate.</p></div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+                <div><h4>Use good lighting</h4><p>Natural light works best. Avoid heavy shadows and blurry photos.</p></div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+                <div><h4>One meal at a time</h4><p>Mixed plates are supported, but a clear single dish gives the best estimate.</p></div>
+              </div>
+              <div class="tip-item">
+                <div class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></div>
+                <div><h4>You can edit results</h4><p>After analysis, confirm the food name and portion. Nutrition values are always estimates.</p></div>
+              </div>
+            </div>
+
+            <div class="notice notice-warning" style="margin-top:22px;">
+              <span class="notice-icon" aria-hidden="true">!</span>
+              <div><strong>Food only.</strong> Non-food images will be rejected. Nutrition values are estimates and may vary by recipe and portion.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card manual-entry">
+          <button type="button" class="manual-toggle" id="manualToggle" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add food manually (no photo)
+          </button>
+          <div class="manual-form" id="manualFoodForm">
+            <p class="muted small" style="margin-bottom:16px;">Enter a food name and serving size to look up nutrition without scanning a photo.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="manualName">Food name</label>
+                <input class="form-input" id="manualName" type="text" placeholder="e.g., Chicken Biryani">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="manualGrams">Serving size</label>
+                <div style="display:flex; gap:8px;">
+                  <input class="form-input" id="manualGrams" type="number" min="1" max="5000" value="150">
+                  <select class="form-select" id="manualUnit" style="max-width:96px;">
+                    <option value="g">g</option>
+                    <option value="ml">ml</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="manualMeal">Meal</label>
+                <select class="form-select" id="manualMeal">
+                  <option value="breakfast">Breakfast</option>
+                  <option value="lunch">Lunch</option>
+                  <option value="dinner">Dinner</option>
+                  <option value="snack" selected>Snack</option>
+                </select>
+              </div>
+              <div class="form-group" style="display:flex; align-items:flex-end;">
+                <button type="button" class="btn btn-primary" id="manualLookupBtn">Look up nutrition</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="camera-fullscreen" id="cameraWrap" aria-hidden="true">
+    <div class="camera-fs-top">
+      <div class="camera-fs-title">Scan food</div>
+      <div class="camera-fs-sub">Align food in frame. Front camera by default.</div>
+    </div>
+    <video id="cameraVideo" class="camera-video" autoplay playsinline muted></video>
+    <div class="camera-fs-bottom">
+      <button type="button" class="btn camera-fs-btn camera-fs-cancel" id="closeCameraBtn">Cancel</button>
+      <button type="button" class="btn camera-fs-btn camera-fs-flip" id="flipCameraBtn" aria-label="Flip camera">Flip</button>
+      <button type="button" class="btn camera-fs-btn camera-fs-capture" id="captureBtn" aria-label="Capture photo">Capture</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="quantityModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quantityModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="quantityModalTitle">Confirm quantity</h2>
+          <p class="muted small" style="margin-top:4px;" id="quantityModalSub">Enter amount to calculate accurate nutrition.</p>
+        </div>
+        <button class="modal-close" id="quantityCloseBtn" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Detected food</label>
+        <div class="detected-food-pill" id="detectedFoodName">-</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="quantityValue">Amount</label>
+          <input class="form-input" id="quantityValue" type="number" min="0.1" step="0.1" value="150">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="quantityUnit">Unit</label>
+          <select class="form-select" id="quantityUnit">
+            <option value="g">grams (g)</option>
+            <option value="kg">kilograms (kg)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="quantityMeal">Meal</label>
+        <select class="form-select" id="quantityMeal">
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner">Dinner</option>
+          <option value="snack" selected>Snack</option>
+        </select>
+      </div>
+      <div id="quantityError" class="form-error" style="min-height:1.2em;"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="quantityCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="quantityConfirmBtn">Calculate nutrition</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/scanner.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>
+

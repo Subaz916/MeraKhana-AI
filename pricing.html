@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MeraKhana AI pricing in PKR. Starter, Plus, and Pro plans with weekly, monthly, yearly, and lifetime options.">
+  <title>Pricing - MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-bar">
+      <a class="brand" aria-label="MeraKhana AI home" href="index.html">
+        <img class="brand-logo" src="MeraKhana%20AI%20Healthy%20Scan%20Logo.png" alt="MeraKhana AI logo">
+      </a>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#foods">Foods</a>
+        <a href="pricing.html" class="active" aria-current="page">Pricing</a>
+      </div>
+      <div class="nav-actions" id="navAuth">
+        <a class="btn btn-ghost" href="login.html">Log in</a>
+        <a class="btn btn-primary" href="signup.html">Get started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pricing-hero">
+      <div class="container">
+        <p class="eyebrow">Pricing in Pakistani Rupees</p>
+        <h1>Pick a plan that fits your plate.</h1>
+        <p class="pricing-lead">Simple PKR pricing with weekly, monthly, yearly, and lifetime options. Change billing cycle below. All amounts are in PKR.</p>
+
+        <div class="billing-toggle" id="billingToggle" role="group" aria-label="Billing cycle">
+          <button type="button" data-cycle="weekly" aria-pressed="false">Weekly</button>
+          <button type="button" data-cycle="monthly" class="active" aria-pressed="true">Monthly</button>
+          <button type="button" data-cycle="yearly" aria-pressed="false">Yearly</button>
+          <button type="button" data-cycle="lifetime" aria-pressed="false">Lifetime</button>
+        </div>
+        <p class="billing-hint">Yearly saves up to 33%. Lifetime is a one-time payment.</p>
+      </div>
+    </section>
+
+    <section class="pricing-section">
+      <div class="container">
+        <div id="pricingPlanCard" style="margin-bottom:20px;"></div>
+        <div class="plans-grid" id="planGrid" aria-live="polite"></div>
+
+        <div class="pricing-note">
+          <strong>Payment methods:</strong> pay instantly with your MeraKhana Wallet balance, or use existing JazzCash, SadaPay, ZindigiPay, or Easypaisa details to <strong>Muhammad Jamil · 0312 7878734</strong>. Manual payments get 30 minutes for screenshot verification. Screenshot checks are a convenience, not a bank guarantee.
+        </div>
+
+        <div id="pricingTransactions" style="margin-top:22px;"></div>
+      </div>
+    </section>
+
+    <section class="pricing-faq">
+      <div class="container">
+        <h2>Common questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Can I switch billing later?</h3>
+            <p>Yes. Pick weekly, monthly, yearly, or lifetime at any time. Your new cycle starts on the next renewal date.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What counts as a scan?</h3>
+            <p>Each photo you analyze with the AI food scanner counts as one scan. Manual food lookups do not count.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is my food data private?</h3>
+            <p>Your scans and diary belong to your account. Images are stored in your private storage bucket when enabled.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do I pay?</h3>
+            <p>Choose MeraKhana Wallet for instant payment from your balance. You can also use JazzCash, SadaPay, ZindigiPay, or Easypaisa at checkout. Send the exact amount to <strong>Muhammad Jamil · 0312 7878734</strong> within 30 minutes, then upload the payment screenshot for AI verification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; <span id="year"></span> MeraKhana AI</span>
+        <span><a href="index.html">Home</a> · <a href="pricing.html">Pricing</a> · <a href="login.html">Log in</a> · <a href="dashboard.html">Dashboard</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="checkoutTitle">Complete your payment</h2>
+          <p class="muted small" style="margin-top:4px;" id="checkoutPlanLabel"></p>
+        </div>
+        <button class="modal-close" data-close-modal="checkoutModal" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+
+      <div class="checkout-summary" id="checkoutSummary"></div>
+
+      <section id="payStepMethod">
+        <h3 class="checkout-step-title">1. Choose how you want to pay</h3>
+        <div class="pay-methods" id="payMethodGrid"></div>
+        <div class="pay-account" id="payAccountBox" hidden></div>
+        <p class="form-error" id="payMethodError" role="alert"></p>
+        <p class="checkout-pay-note">Pay from MeraKhana Wallet instantly, or choose an existing manual payment method. Manual payments start a 30-minute timer for screenshot upload.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="checkoutModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="payContinueBtn" disabled>Continue to payment</button>
+        </div>
+      </section>
+
+      <section id="payStepPay" hidden>
+        <div class="pay-timer" id="payTimerBox">
+          <span class="pay-timer-label">Time left to complete payment</span>
+          <strong id="payCountdown">30:00</strong>
+        </div>
+
+        <div class="pay-instructions">
+          <p>Send <strong id="payAmount"></strong> to the account below. Use your order number as the payment reference if your app allows it.</p>
+          <div class="pay-account">
+            <div class="pay-account-row">
+              <span class="pay-account-label">Order</span>
+              <strong id="payOrderRef"></strong>
+            </div>
+            <div id="payAccountSummary"></div>
+          </div>
+        </div>
+
+        <h3 class="checkout-step-title">2. Upload the payment screenshot</h3>
+        <div class="pay-upload" id="payUploadBox">
+          <input type="file" id="payScreenshot" accept="image/*" hidden>
+          <button type="button" class="pay-upload-btn" id="payPickBtn">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+            <span>Choose screenshot</span>
+            <small>JPG, PNG or WEBP</small>
+          </button>
+          <img id="payPreview" alt="Payment screenshot preview" hidden>
+        </div>
+        <p class="form-error" id="payError" role="alert"></p>
+        <p class="checkout-pay-note">AI checks that the screenshot shows the exact amount, the recipient "Muhammad Jamil", and a payment time inside your 30-minute window. If any detail is missing, the payment is not verified.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="checkoutModal">Pay later</button>
+          <button type="button" class="btn btn-outline" id="payRestartBtn" hidden>Start new 30-minute window</button>
+          <button type="button" class="btn btn-primary" id="paySubmitBtn" disabled>Verify payment</button>
+        </div>
+      </section>
+
+      <section id="payStepResult" hidden>
+        <div id="payResultBox"></div>
+        <div class="modal-footer" id="payResultActions"></div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initMobileNav } from './js/app.js';
+    initMobileNav();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script type="module" src="js/pricing.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/referral-capture.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>

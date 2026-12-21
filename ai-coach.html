@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Coach — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body coach-page">
+  <div class="app-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div>
+            <div class="topbar-title">AI Coach</div>
+            <div class="topbar-sub">Chat grounded in your food diary and water log</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <a class="btn btn-primary" href="scanner.html?autocamera=1">Scan Food</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="card coach-card">
+          <div class="card-header">
+            <div>
+              <h1 class="card-title">AI Coach</h1>
+              <p class="card-sub">Full chat grounded in your saved diary, targets, and water log. Not medical advice.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="coachClearBtn">Clear chat</button>
+          </div>
+          <div class="coach-chat-log" id="coachChatLog" aria-live="polite"></div>
+          <form class="coach-composer" id="coachForm">
+            <div class="coach-prompts">
+              <button type="button" class="coach-prompt" data-coach-prompt="What should I eat next?">What should I eat next?</button>
+              <button type="button" class="coach-prompt" data-coach-prompt="How is my water today?">How is my water today?</button>
+              <button type="button" class="coach-prompt" data-coach-prompt="Summarize my day">Summarize my day</button>
+              <button type="button" class="coach-prompt" data-coach-prompt="Am I low on protein?">Am I low on protein?</button>
+            </div>
+            <div class="coach-input-row">
+              <textarea id="coachInput" name="message" class="form-textarea" rows="2" placeholder="Ask about food, macros, calories, or water..." aria-label="Message AI Coach"></textarea>
+              <button type="submit" class="btn btn-primary" id="coachSendBtn">Send</button>
+            </div>
+            <div class="coach-status" id="coachStatus"></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/ai-coach.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>

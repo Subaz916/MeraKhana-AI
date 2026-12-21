@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <style>
+    .auth-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); }
+    .auth-side {
+      background: radial-gradient(circle at 80% 12%, rgba(52,211,153,.24), transparent 42%), linear-gradient(135deg, #022c22, #047857 55%, #10b981);
+      color: #fff;
+      border-right: 0;
+      padding: 40px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .auth-side-body { max-width: 440px; margin: auto 0; padding: 40px 0; }
+    .auth-side-body h1 { font-family: var(--display); font-size: 2.2rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; margin: 18px 0 14px; }
+    .auth-side-body p { color: #d1fae5; line-height: 1.8; font-size: 1rem; }
+    .auth-bullets { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .auth-bullet { display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem; color: #d1fae5; }
+    .auth-bullet svg { width: 20px; height: 20px; color: #a7f3d0; flex-shrink: 0; margin-top: 1px; }
+    .auth-main { display: flex; align-items: center; justify-content: center; padding: 40px 24px; background: var(--bg); }
+    .auth-card { width: min(100%, 440px); padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow2); }
+    .auth-card-header { margin-bottom: 28px; }
+    .auth-card-header h2 { font-family: var(--display); font-size: 1.8rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .auth-card-header p { color: var(--text-muted); font-size: 0.95rem; }
+    .auth-form .btn-block { margin-top: 8px; }
+    .auth-divider { text-align: center; margin: 22px 0; color: var(--text-soft); font-size: 0.82rem; position: relative; }
+    .auth-divider::before, .auth-divider::after { content: ""; position: absolute; top: 50%; width: calc(50% - 24px); height: 1px; background: var(--border); }
+    .auth-divider::before { left: 0; }
+    .auth-divider::after { right: 0; }
+    .auth-alt { text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-top: 22px; }
+    .auth-alt a { font-weight: 700; }
+    .auth-footer-note { font-size: 0.78rem; color: var(--text-soft); line-height: 1.7; margin-top: 22px; text-align: center; }
+    .forgot-link { font-size: 0.84rem; font-weight: 600; }
+    .label-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .label-row .form-label { margin-bottom: 0; }
+    .back-home { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); margin-bottom: 24px; text-decoration: none; }
+    .back-home:hover { color: var(--text); text-decoration: none; }
+    .demo-note { margin-bottom: 18px; }
+    @media (max-width: 980px) {
+      .auth-page { grid-template-columns: 1fr; }
+      .auth-side { display: none; }
+      .auth-main { min-height: 100vh; align-items: flex-start; padding-top: 32px; }
+    }
+  </style>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-side">
+      <a class="brand" aria-label="MeraKhana AI home" href="index.html">
+        <img class="brand-logo" src="MeraKhana%20AI%20Healthy%20Scan%20Logo.png" alt="MeraKhana AI logo"></span>
+      </a>
+      <div class="auth-side-body">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Your food diary, ready when you are.</h1>
+        <p>Log in to scan meals, review nutrition estimates, and keep track of your daily food history.</p>
+        <div class="auth-bullets">
+          <div class="auth-bullet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <span>Food-only AI scanning with confidence labels</span>
+          </div>
+          <div class="auth-bullet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <span>USDA-backed nutrition estimates you can edit</span>
+          </div>
+          <div class="auth-bullet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <span>Private diary and scan history per account</span>
+          </div>
+        </div>
+      </div>
+      <div class="small muted">© 2026 MeraKhana AI</div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="back-home" href="index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          Back to home
+        </a>
+        <div class="auth-card-header">
+          <h2>Log in</h2>
+          <p>Enter your details to access your dashboard.</p>
+        </div>
+
+        <div id="configNotice" class="notice notice-info demo-note" style="display:none;">
+          <span class="notice-icon" aria-hidden="true">ℹ️</span>
+          <div><strong>Demo mode:</strong> Supabase is not configured yet. You can create a local demo account on this device. Add your Supabase keys in <code>js/config.js</code> to enable real authentication.</div>
+        </div>
+
+        <div id="authError" class="notice notice-error" style="display:none; margin-bottom:18px;" role="alert"></div>
+        <div id="authSuccess" class="notice notice-success" style="display:none; margin-bottom:18px;" role="status"></div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="m22 6-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+              </span>
+              <input class="form-input has-icon" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="label-row">
+              <label class="form-label" for="password">Password</label>
+              <a class="forgot-link" href="#" id="forgotPasswordLink">Forgot password?</a>
+            </div>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input class="form-input has-icon" type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log in</button>
+        </form>
+
+        <p class="auth-alt">Don’t have an account? <a href="signup.html">Create one</a></p>
+        <p class="auth-footer-note">By continuing, you agree to use MeraKhana AI responsibly. Nutrition values are estimates, not medical advice.</p>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { signIn, resetPassword, redirectIfAuthed, isDemoMode } from './js/auth.js';
+    import { qs, showToast } from './js/app.js';
+
+    await redirectIfAuthed('dashboard.html');
+
+    const form = qs('#loginForm');
+    const errorBox = qs('#authError');
+    const successBox = qs('#authSuccess');
+    const loginBtn = qs('#loginBtn');
+    const configNotice = qs('#configNotice');
+
+    if (isDemoMode()) configNotice.style.display = 'flex';
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('reset') === '1') {
+      successBox.style.display = 'flex';
+      successBox.textContent = 'Password reset link verified. You can now set a new password from Settings after logging in, or request a new reset email.';
+    }
+    if (params.get('confirmed') === '1') {
+      successBox.style.display = 'flex';
+      successBox.textContent = 'Email confirmed. Please log in.';
+    }
+
+    function showError(msg) { errorBox.style.display = 'flex'; errorBox.textContent = msg; successBox.style.display = 'none'; }
+    function showSuccess(msg) { successBox.style.display = 'flex'; successBox.textContent = msg; errorBox.style.display = 'none'; }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+      const email = qs('#email').value.trim();
+      const password = qs('#password').value;
+      if (!email || !password) return showError('Please enter your email and password.');
+
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<span class="spinner spinner-white"></span><span>Logging in...</span>';
+      try {
+        await signIn({ email, password });
+        const next = params.get('next') ? decodeURIComponent(params.get('next')) : 'dashboard.html';
+        location.href = next;
+      } catch (err) {
+        showError(err.message || 'Could not log in. Please try again.');
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Log in';
+      }
+    });
+
+    qs('#forgotPasswordLink').addEventListener('click', async (e) => {
+      e.preventDefault();
+      const email = qs('#email').value.trim();
+      if (!email) return showError('Enter your email address first, then click “Forgot password?”.');
+      try {
+        await resetPassword(email);
+        showSuccess('Password reset email sent. Check your inbox for the reset link.');
+      } catch (err) {
+        showError(err.message || 'Could not send reset email.');
+      }
+    });
+  </script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/referral-capture.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>
+
+
+
+
+

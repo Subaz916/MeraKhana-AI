@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Settings</div><div class="topbar-sub">Manage preferences and account</div></div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="grid-2-equal">
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Preferences</h2>
+                <p class="card-sub">These settings are saved on this device.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prefUnit">Default serving unit</label>
+              <select class="form-select" id="prefUnit">
+                <option value="g" selected>Grams (g)</option>
+                <option value="oz">Ounces (oz)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prefMeal">Default meal category</label>
+              <select class="form-select" id="prefMeal">
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+                <option value="snack" selected>Snack</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex; align-items:center; gap:12px;">
+              <input type="checkbox" id="prefCompact" style="width:18px;height:18px;accent-color:var(--green-600);">
+              <label for="prefCompact" style="font-size:0.9rem; color:var(--text);">Compact table layout</label>
+            </div>
+            <button class="btn btn-primary" id="savePrefsBtn">Save preferences</button>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Security</h2>
+                <p class="card-sub">Password and session.</p>
+              </div>
+            </div>
+            <form id="passwordForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="newPassword">New password</label>
+                <input class="form-input" id="newPassword" type="password" placeholder="New password" autocomplete="new-password">
+                <p class="form-hint">Requires Supabase auth to be configured.</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="confirmNewPassword">Confirm new password</label>
+                <input class="form-input" id="confirmNewPassword" type="password" placeholder="Confirm new password" autocomplete="new-password">
+              </div>
+              <button type="submit" class="btn btn-outline" id="updatePasswordBtn">Update password</button>
+            </form>
+            <div class="divider"></div>
+            <div>
+              <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:6px;">Session</h3>
+              <p class="small muted" style="margin-bottom:14px;">Log out of MeraKhana AI on this device.</p>
+              <button class="btn btn-danger" id="settingsLogoutBtn">Log out</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Profile</h2>
+              <p class="card-sub">Your account profile information.</p>
+            </div>
+            <div class="profile-container">
+              <div class="profile-image">
+                <img id="profileImage" src="assets/icons/user-default.png" alt="Profile Picture" onerror="this.style.display='none'; document.getElementById('initialsDisplay').style.display='flex'" />
+                <div id="initialsDisplay" style="display:none; justify-content: center; align-items: center; width: 80px; height: 80px; background: var(--surface); border-radius: 50%; margin: 0 auto; color: var(--muted); font-weight: 700; font-size: 1.2rem;">
+                  <span id="initialsInitials" style="color: var(--muted)"></span>
+                </div>
+              </div>
+              <div class="profile-details">
+                <div class="profile-name" id="profileName"></div>
+                <p class="profile-email" id="profileEmail" style="color: var(--muted); font-size: 0.85rem; word-break: break-all;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad" id="pwaRemindersCard">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">App & reminders</h2>
+              <p class="card-sub">Local reminders - no notification permission required</p>
+            </div>
+            <span class="badge" id="pwaInstallStatus" data-pwa-install-status>Checked</span>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <button type="button" class="btn btn-primary btn-sm" id="installAppBtn" data-pwa-install hidden>Install app</button>
+              <button type="button" class="btn btn-outline btn-sm" id="enableNotificationsBtn">Enable local reminders</button>
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" id="remMaster" style="width:18px;height:18px;"> <span>Enable reminders</span></label>
+              <label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" id="remWater" style="width:18px;height:18px;"> <span>Water reminders</span></label>
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" id="remSehri" style="width:18px;height:18px;"> <span>Sehri reminders</span></label>
+              <label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" id="remIftar" style="width:18px;height:18px;"> <span>Iftar reminders</span></label>
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label style="display:flex;align-items:center;gap:10px;"><input type="checkbox" id="remMeals" style="width:18px;height:18px;"> <span>Meal log reminders</span></label>
+              <label>Sehri alert before (min)<input class="form-input" id="remSehriOffset" type="number" min="5" max="120" value="20"></label>
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label>Breakfast<input class="form-input" id="remBreakfast" type="time"></label>
+              <label>Lunch<input class="form-input" id="remLunch" type="time"></label>
+            </div>
+            <div class="form-row" style="margin-bottom:10px;">
+              <label>Dinner<input class="form-input" id="remDinner" type="time"></label>
+              <label>Snack (optional)<input class="form-input" id="remSnack" type="time"></label>
+            </div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-primary btn-sm" id="saveRemindersBtn">Save reminders</button>
+            <button type="button" class="btn btn-outline btn-sm" id="setAlarmBtn">Set Clock Alarm</button>
+            <button type="button" class="btn btn-danger btn-sm" id="deleteAccountBtn">Delete Account</button>
+            <span class="small muted" id="reminderStatusText">Status: checking...</span>
+          </div>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">About this app</h2>
+              <p class="card-sub">Important notes about estimates and data.</p>
+            </div>
+          </div>
+          <div class="notice notice-warning" style="margin-bottom:14px;">
+            <span class="notice-icon" aria-hidden="true">⚠️</span>
+            <div><strong>Estimates only.</strong> Food identification, portion size, and nutrition values are estimates based on the photo and available database matches. Always confirm details before saving. This app does not provide medical advice.</div>
+          </div>
+          <div class="notice notice-info">
+            <span class="notice-icon" aria-hidden="true">ℹ️</span>
+            <div><strong>Food-only scanning.</strong> MeraKhana AI is designed for food images. Non-food photos are rejected. Nutrition lookups use USDA FoodData Central when configured, with Open Food Facts as an optional fallback for packaged foods.</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/settings.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script src="js/luxury-shell.js"></script>
+</body>
+</html>
+
+
+
+
+
+

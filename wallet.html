@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Wallet - MeraKhana AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/luxury-app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MeraKhana">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+</head>
+<body class="app-body wallet-page">
+  <div class="app-shell">
+    <main class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <div><div class="topbar-title">Wallet</div><div class="topbar-sub">Referral rewards, trial status, and wallet activity.</div></div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Wallet</h1>
+            <p class="page-sub">Your referral bonus, 3-day trial, and wallet activity.</p>
+          </div>
+          <a class="btn btn-outline" href="affiliate.html">Affiliate dashboard</a>
+        </div>
+
+        <div id="walletHero"></div>
+        <div class="stats-grid" id="walletSummary" style="margin-bottom:20px;"></div>
+        <div id="walletDepositBox"></div>
+        <div id="walletReferral"></div>
+        <div id="walletRoot"></div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/wallet-page.js"></script>
+  <script type="module" src="js/pay-timer-bar.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/referral-capture.js"></script>
+  <script src="js/luxury-shell.js"></script>
+  <script type="module" src="js/pwa.js"></script>
+</body>
+</html>
