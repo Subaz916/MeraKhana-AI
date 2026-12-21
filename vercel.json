@@ -1,6 +1,7 @@
 {
   "version": 2,
   "cleanUrls": true,
+  "installCommand": "unset npm_config_cache_dir npm_config_cache-dir; npm install",
   "functions": {
     "api/**/*.js": {
       "maxDuration": 30
